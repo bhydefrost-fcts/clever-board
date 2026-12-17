@@ -20,13 +20,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 [hidden]{display:none!important}
 
-#app{--k:1;display:grid;grid-template-columns:calc(92px*var(--k)) minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) calc(78px*var(--k));height:100vh;height:100dvh}
-#tools{grid-column:1;grid-row:1/3;background:var(--al);border-right:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;gap:2px;padding:calc(8px*var(--k)) 6px;overflow-y:auto;scrollbar-width:none}
+#app{--k:1;--tw:calc(92px*var(--k));--bh:calc(78px*var(--k));display:grid;grid-template-columns:var(--tw) minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) var(--bh);height:100vh;height:100dvh}
+#app.notools{--tw:0px}#app.notools #tools{display:none}
+#app.nobar{--bh:0px}#app.nobar #bar{display:none}
+#tools{grid-column:1;grid-row:1/3;background:var(--al);border-right:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;gap:2px;padding:calc(8px*var(--k)) 4px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
 #stage{grid-column:2;grid-row:1;position:relative;overflow:hidden;touch-action:none}
 #thumbs{grid-column:3;grid-row:1/3;width:236px;background:var(--al);border-left:1px solid var(--ln);display:flex;flex-direction:column}
-#bar{grid-column:2;grid-row:2;background:var(--al);border-top:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;overflow-x:auto;scrollbar-width:none}
+#bar{grid-column:2;grid-row:2;background:var(--al);border-top:1px solid var(--ln);display:flex;align-items:center;gap:4px;padding:0 10px;overflow-x:auto;scrollbar-width:none}
+#app.bartop{grid-template-rows:var(--bh) minmax(0,1fr)}
+#app.bartop #stage{grid-row:2}
+#app.bartop #bar{grid-row:1;border-top:0;border-bottom:1px solid var(--ln)}
 #bar .grp{flex:none}
-#app.right{grid-template-columns:auto minmax(0,1fr) calc(92px*var(--k))}
+#app.right{grid-template-columns:auto minmax(0,1fr) var(--tw)}
 #app.right #tools{grid-column:3;border-right:0;border-left:1px solid var(--ln)}
 #app.right #thumbs{grid-column:1;border-left:0;border-right:1px solid var(--ln)}
 #app.nothumbs #thumbs{display:none}
@@ -38,7 +43,7 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .tb:disabled{opacity:.3}
 #tools hr{width:calc(60px*var(--k));border:0;border-top:1px solid var(--ln);margin:calc(6px*var(--k)) 0;flex:none}
 .tb svg{width:calc(28px*var(--k));height:calc(28px*var(--k))}
-#sws{display:grid;grid-template-columns:repeat(2,calc(40px*var(--k)));gap:calc(6px*var(--k));padding:calc(6px*var(--k)) 0;justify-content:center;flex:none}
+.sws{display:grid;grid-template-columns:repeat(2,calc(40px*var(--k)));gap:calc(6px*var(--k));padding:calc(6px*var(--k)) 0;justify-content:center;flex:none}
 .sw{width:calc(40px*var(--k));height:calc(40px*var(--k));border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
 .sw i{display:block;width:30px;height:30px;border-radius:50%;scale:var(--k)}
 .sw.cur{box-shadow:0 0 0 3px var(--ink)}
@@ -62,24 +67,29 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .acts button.on{background:var(--acc)}
 .acts button{background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;font-size:15px;white-space:nowrap;box-shadow:0 1px 6px rgba(0,0,0,.35)}
 
-#bar .grp{display:flex;align-items:center;gap:6px}
-#bar .mid{gap:4px}
-#bar .mid button{display:flex;align-items:center;gap:6px;padding:0 calc(14px*var(--k));height:calc(56px*var(--k));border-radius:12px;font-size:max(13px,calc(15px*var(--k)))}
+#bar .grp,#tools .grp{display:flex;align-items:center;gap:6px;flex:none}
+#tools .grp{flex-direction:column;gap:4px;margin:2px 0}
+#app.bottom #tools .grp{flex-direction:row}
+.bb{display:flex;align-items:center;gap:6px;padding:0 calc(14px*var(--k));height:calc(56px*var(--k));border-radius:12px;font-size:max(13px,calc(15px*var(--k)));flex:none;white-space:nowrap}
 #bar svg{width:calc(28px*var(--k));height:calc(28px*var(--k))}
-#bar.c1 .mid:not(.ed) span,#bar.c1 .zt span,#bar.compact span:not(#cnt){display:none}
-#bar .ed{background:#fff;border-radius:14px;box-shadow:inset 0 0 0 1px var(--ln)}
-#bar .ed button:disabled{opacity:.3}
-#bar .mid button:active,.nav:active{background:var(--al2)}
-#bar .mid button.on,.zoom .zt.on{background:var(--ink);color:#fff}
+#bar.c1 .bb:not(.keep) span,#bar.compact .bb span{display:none}
+.bb:disabled{opacity:.3}
+.bb:active,.nav:active{background:var(--al2)}
+.bb.on{background:var(--ink);color:#fff}
+.bsep{flex:1 1 4px;min-width:4px;align-self:stretch;background:linear-gradient(var(--ln),var(--ln)) center/1px 46% no-repeat}
+#bar .sws,#app.bottom #tools .sws{grid-template-columns:none;grid-auto-flow:column;grid-template-rows:calc(40px*var(--k));padding:0 6px}
 .zoom{gap:4px}
 .zoom .zb{width:calc(52px*var(--k));height:calc(56px*var(--k));border-radius:12px;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
-.zoom .zt{display:flex;align-items:center;gap:6px;padding:0 calc(12px*var(--k));height:calc(56px*var(--k));border-radius:12px;font-size:max(13px,calc(15px*var(--k)))}
-.zoom .zb:active,.zoom .zt:active{background:var(--al2)}
-#zLbl{min-width:calc(70px*var(--k));height:calc(56px*var(--k));font-size:calc(17px*var(--k));font-weight:600;font-variant-numeric:tabular-nums;border-radius:12px}
+.zoom .zb:active{background:var(--al2)}
+#tools .zoom .zb{height:calc(48px*var(--k))}
+.zlbl{min-width:calc(70px*var(--k));height:calc(56px*var(--k));font-size:calc(17px*var(--k));font-weight:600;font-variant-numeric:tabular-nums;border-radius:12px}
+#tools .zlbl{height:calc(36px*var(--k));min-width:0}
 .nav{width:calc(64px*var(--k));height:calc(60px*var(--k));border-radius:12px;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
-#bar .nav svg{width:calc(34px*var(--k));height:calc(34px*var(--k));stroke-width:2.6}
+.nav svg{width:calc(34px*var(--k));height:calc(34px*var(--k));stroke-width:2.6}
 .nav:disabled{opacity:.35}
-#cnt{font-size:calc(19px*var(--k));font-weight:600;min-width:84px;text-align:center;font-variant-numeric:tabular-nums}
+.cnt{font-size:calc(19px*var(--k));font-weight:600;min-width:84px;text-align:center;font-variant-numeric:tabular-nums}
+#tools .cnt{font-size:calc(15px*var(--k));min-width:0;max-width:calc(80px*var(--k));line-height:1.2}
+#app.dual [data-item=zoom],#app.dual [data-item=fitw],#app.dual [data-item=fitp],#app:not(.dual) [data-item=pin]{display:none!important}
 
 #thumbs header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 8px;font-weight:600}
 #thumbs header button{font-size:14px;color:var(--mut);padding:8px}
@@ -129,13 +139,14 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 @keyframes sp{to{transform:rotate(360deg)}}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 16px 12px 20px;border-radius:12px;z-index:35;display:flex;gap:14px;align-items:center;font-size:16px;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:calc(100vw - 32px)}
 #toast button{color:var(--acc);font-weight:700;padding:8px}
-#app.bottom{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto calc(78px*var(--k))}
+#app.bottom{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto var(--bh)}
+#app.bottom.bartop{grid-template-rows:var(--bh) minmax(0,1fr) auto}
+#app.bottom.bartop #bar{grid-row:1}#app.bottom.bartop #stage{grid-row:2}#app.bottom.bartop #tools{grid-row:3}
 #app.bottom #stage{grid-column:1;grid-row:1}
 #app.bottom #thumbs{grid-column:2;grid-row:1/4;border-left:1px solid var(--ln)}
 #app.bottom #tools{grid-column:1;grid-row:2;flex-direction:row;border-right:0;border-top:1px solid var(--ln);overflow-x:auto;overflow-y:hidden;padding:4px 8px}
 #app.bottom #bar{grid-column:1;grid-row:3}
 #app.bottom #tools hr{width:0;height:48px;border-top:0;border-left:1px solid var(--ln);margin:0 6px}
-#app.bottom #sws{grid-template-columns:none;grid-auto-flow:column;grid-template-rows:calc(40px*var(--k));padding:0 6px}
 #app.bottom .tb{width:calc(72px*var(--k))}
 .tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tpls button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px 8px;border-radius:10px;font-size:14px}
@@ -186,8 +197,6 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .camBar .btn{background:#3a3d42;color:#fff}.camBar .btn.pri{background:var(--acc)}
 #camName{flex:1;color:#9a9ea6;font-size:14px;text-align:center;min-width:80px}
 #blank{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:end center;color:#333;font-size:14px;padding:12px}
-#app.dual .zoom .zv{display:none!important}
-#app:not(.dual) #bPin{display:none}
 .th.pair canvas{box-shadow:0 0 0 4px #ffb795}
 #thumbs header span button{margin-left:2px}
 #sorter{position:fixed;inset:0;z-index:25;background:var(--stage);display:flex;flex-direction:column}
@@ -210,28 +219,58 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 #soGhost{position:fixed;left:0;top:0;z-index:26;pointer-events:none;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
 #soGhost canvas{display:block;background:#fff;border-radius:4px;outline:4px solid var(--acc)}
 #soGhost b{position:absolute;right:-12px;top:-12px;width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:19px}
+#laySeg{flex-wrap:wrap}
+#laySeg button{flex:1 1 40%}
+#custom{position:fixed;inset:0;z-index:25;background:var(--al);display:flex;flex-direction:column}
+#custom header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 16px;border-bottom:1px solid var(--ln)}
+#custom h2{margin:0 8px 0 0;font-size:22px}
+.cuLay{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--mut)}
+#cuLay,#cuName{font:inherit;font-size:17px;color:var(--ink);height:50px;padding:0 10px;border:1px solid var(--ln);border-radius:10px;background:#fff}
+#cuName{width:200px;flex:1 1 160px;max-width:260px;-webkit-user-select:text;user-select:text}
+#custom header .btn{min-height:50px;background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
+#custom header .btn.pri{background:var(--ink);color:#fff;box-shadow:none;padding:0 28px;margin-left:auto}
+#custom .btn:disabled{opacity:.35}
+.cuOpts{display:flex;flex-wrap:wrap;gap:4px 24px;padding:2px 16px 10px;border-bottom:1px solid var(--ln)}
+.cuOpts .lbl{font-size:14px;color:var(--mut);margin:8px 0 4px}
+.cuOpts .seg{background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
+.cuOpts .seg button{padding:0 14px;white-space:nowrap}
+#cuCols{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:14px 16px}
+.cuCol{display:flex;flex-direction:column;min-height:0;background:#fff;border-radius:14px;box-shadow:inset 0 0 0 1px var(--ln)}
+.cuCol.pal{background:#f6f6f7}
+.cuCol.drop{box-shadow:inset 0 0 0 3px var(--acc)}
+.cuCol h3{margin:0;padding:12px 14px 2px;font-size:18px}
+.cuCol .sub{padding:0 14px 8px;font-size:13px;color:var(--mut);line-height:1.3}
+.cuList{flex:1;min-height:0;overflow-y:auto;padding:6px 10px 40px;position:relative;touch-action:pan-y}
+.chip{display:flex;align-items:center;gap:10px;min-height:50px;padding:4px 0 4px 12px;margin:0 0 6px;border-radius:10px;background:var(--al);touch-action:pan-y;cursor:grab;font-size:16px;line-height:1.2}
+.cg{margin-left:auto;align-self:stretch;width:44px;display:grid;place-items:center;color:var(--mut);touch-action:none;flex:none}
+.chip small+.cg{margin-left:6px}
+.cg svg{width:22px;height:22px;stroke-width:4}
+.chip.div .cg{margin-left:0}
+.cuCol.pal .chip{background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
+.chip svg{width:26px;height:26px}
+.chip small{margin-left:auto;color:var(--acc);font-size:12px;font-weight:600;text-align:right}
+.chip.sel{box-shadow:0 0 0 3px var(--acc)!important}
+.chip.div{min-height:34px;color:var(--mut);font-size:13px;background:linear-gradient(var(--ln),var(--ln)) center/calc(100% - 24px) 1px no-repeat,var(--al)}
+.chip.div span{margin:0 auto;padding:0 10px;background:inherit;background:var(--al)}
+.cuCol.pal .chip.div{background:linear-gradient(var(--ln),var(--ln)) center/calc(100% - 24px) 1px no-repeat,#fff}
+.cuCol.pal .chip.div span{background:#fff}
+.chip.lift{opacity:.3}
+.cuEmpty{color:var(--mut);font-size:14px;text-align:center;padding:24px 8px;border:2px dashed var(--ln);border-radius:10px}
+.cuIns{position:absolute;left:8px;right:8px;height:4px;border-radius:2px;background:var(--acc);pointer-events:none}
+#cuGhost{position:fixed;left:0;top:0;z-index:26;pointer-events:none;margin:0;background:#fff;box-shadow:0 0 0 3px var(--acc),0 10px 24px rgba(0,0,0,.35)}
+#cuFoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;border-top:1px solid var(--ln);min-height:74px}
+#cuMsg{flex:1;color:var(--mut);min-width:240px;font-size:16px}
+#cuActs{display:flex;flex-wrap:wrap;gap:8px}
+#cuActs .btn{background:#fff;box-shadow:inset 0 0 0 1px var(--ln);min-height:52px}
+#cuActs .btn:disabled{opacity:.35}
+@media (max-width:1100px){#cuCols{grid-template-columns:repeat(2,minmax(0,1fr));overflow-y:auto}.cuCol{min-height:420px}}
 @media (prefers-reduced-motion:reduce){#load i{animation:none}}
 @media (max-width:900px){#thumbs{width:180px}}
 </style>
 </head>
 <body>
 <div id="app">
-  <nav id="tools" aria-label="Tools">
-    <button class="tb" id="bFile" data-ic="file" data-pop-anchor title="File: import, save, export">File</button>
-    <hr>
-    <button class="tb tool" data-tool="select" data-ic="select" title="Select, move and resize">Select</button>
-    <div id="sws" title="Pens: tap to use, tap again (or hold) to edit"></div>
-    <button class="tb tool opt" data-tool="line" data-ic="line" data-pop-anchor title="Straight line (tap again for options)">Line</button>
-    <button class="tb tool" data-tool="shape" data-ic="shape" title="Shape: draw roughly and it becomes a clean shape">Shape</button>
-    <button class="tb tool opt" data-tool="eraser" data-ic="eraser" data-pop-anchor title="Eraser (tap again for size)">Eraser</button>
-    <button class="tb tool opt" data-tool="text" data-ic="text" data-pop-anchor title="Typed text (tap again for size)">Text</button>
-    <button class="tb tool" data-tool="snip" data-ic="snip" title="Snip part of this page onto a new slide">Snip</button>
-    <button class="tb tool opt" data-tool="magic" data-ic="magic" data-pop-anchor title="Disappearing ink or laser pointer (tap again to switch)">Magic</button>
-    <button class="tb" id="bExtras" data-ic="extras" data-pop-anchor title="Shade, spotlight, timer, name picker and more">Extras</button>
-    <button class="tb" id="bCam" data-ic="camera" title="Document camera: live view and capture to a new slide">Doc cam</button>
-    <hr>
-    <button class="tb" id="bSide" data-ic="swap" title="Move the toolbar to the other side">Switch side</button>
-  </nav>
+  <nav id="tools" aria-label="Tools"></nav>
 
   <main id="stage">
     <canvas id="bg"></canvas>
@@ -263,31 +302,7 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
     <div id="tlist"></div>
   </aside>
 
-  <footer id="bar">
-    <div class="grp"><button class="nav" id="bPrev" data-ic="prev" title="Previous slide"></button><span id="cnt">1 / 1</span><button class="nav" id="bNext" data-ic="next" title="Next slide"></button></div>
-    <div class="grp mid ed">
-      <button id="bUndo" data-ic="undo" title="Undo (Ctrl+Z)"><span>Undo</span></button>
-      <button id="bRedo" data-ic="redo" title="Redo (Ctrl+Y)"><span>Redo</span></button>
-      <button id="bClear" data-ic="clear" title="Clear all writing on this slide (pictures stay)"><span>Clear</span></button>
-    </div>
-    <div class="grp mid">
-      <button id="bAdd" data-ic="add" data-pop-anchor title="Insert a new slide after this one"><span>New slide</span></button>
-      <button id="bDup" data-ic="dup" title="Duplicate this slide"><span>Duplicate</span></button>
-      <button id="bDel" data-ic="del" title="Delete this slide"><span>Delete</span></button>
-      <button id="bSort" data-ic="sort" title="Sort slides: see them all and drag to change the order"><span>Sort</span></button>
-      <button id="bThumbs" data-ic="slides" title="Show or hide the slide list"><span>Slides</span></button>
-    </div>
-    <div class="grp zoom">
-      <button class="zb zv" id="bZout" data-ic="zout" title="Zoom out (or pinch)"></button>
-      <button class="zv" id="zLbl" title="Back to whole page">100%</button>
-      <button class="zb zv" id="bZin" data-ic="zin" title="Zoom in (or pinch)"></button>
-      <button class="zt zv" id="bFitW" data-ic="fitw" title="Fit the page width to the screen and scroll up and down"><span>Fit width</span></button>
-      <button class="zt zv" id="bFitP" data-ic="fitp" title="Show the whole page"><span>Whole page</span></button>
-      <button class="zt" id="bDual" data-ic="dual" title="Show two slides side by side"><span>2 slides</span></button>
-      <button class="zt" id="bPin" data-ic="pin" title="Keep the left slide in place while Next and Back change the right one"><span>Pin left</span></button>
-    </div>
-    <div class="grp"><button class="nav" id="bPrev2" data-ic="prev" title="Previous slide"></button><button class="nav" id="bNext2" data-ic="next" title="Next slide"></button></div>
-  </footer>
+  <footer id="bar" aria-label="Slide controls"></footer>
 </div>
 
 <div class="pop menu" id="popFile" hidden>
@@ -300,10 +315,16 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
   <hr>
   <button data-act="full" data-ic="full">Full screen</button>
   <button data-act="install" data-ic="install" id="bInstall" hidden>Install as an app</button>
+  <hr>
+  <button data-act="custom" data-ic="tune">Customize toolbars…</button>
+  <div id="layWrap" hidden><div class="lbl">Toolbar layout</div><div class="seg" id="laySeg"></div></div>
   <div class="lbl">Button size</div>
   <div class="seg" data-pref="size"><button data-v="auto">Auto-fit</button><button data-v="s">Small</button><button data-v="m">Medium</button><button data-v="l">Large</button></div>
-  <div class="lbl">Toolbar position</div>
+  <div class="lbl">Side toolbar</div>
   <div class="seg" data-pref="side"><button data-v="left">Left</button><button data-v="right">Right</button><button data-v="bottom">Bottom</button></div>
+  <div class="lbl">Slide bar</div>
+  <div class="seg" data-pref="barTop"><button data-v="false">Bottom</button><button data-v="true">Top</button></div>
+  <hr>
   <button data-act="touchtest" data-ic="hand">Touch test…</button>
   <div class="lbl">Palm or fist erases</div>
   <div class="seg" data-pref="palm"><button data-v="true">On</button><button data-v="false">Off</button></div>
@@ -350,15 +371,7 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
   <div class="lbl">Disappearing ink fades a few seconds after you lift your finger. The laser leaves a short glowing trail. Neither is saved.</div>
 </div>
 
-<div class="pop menu" id="popExtras" hidden>
-  <button data-x="shade" data-ic="shade">Screen shade</button>
-  <button data-x="spot" data-ic="spot">Spotlight</button>
-  <button data-x="timer" data-ic="timer">Timer</button>
-  <button data-x="picker" data-ic="picker">Name picker</button>
-  <hr>
-  <button data-x="image" data-ic="image">Insert picture…</button>
-  <button data-x="blank" data-ic="blank">Blank the screen</button>
-</div>
+<div class="pop menu" id="popExtras" hidden></div>
 
 <div class="pop" id="popPen" hidden></div>
 
@@ -402,6 +415,29 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
     </div>
   </header>
   <div id="soGrid"></div>
+</div>
+<div id="custom" hidden>
+  <header>
+    <h2>Customize toolbars</h2>
+    <label class="cuLay">Layout <select id="cuLay"></select></label>
+    <input type="text" id="cuName" maxlength="30" aria-label="Layout name" placeholder="Layout name">
+    <button class="btn" id="cuNew">New layout</button>
+    <button class="btn" id="cuDelL">Delete layout</button>
+    <button class="btn" id="cuReset">Reset</button>
+    <button class="btn pri" id="cuDone">Done</button>
+  </header>
+  <div class="cuOpts">
+    <div><div class="lbl">Side toolbar</div><div class="seg" data-pref="side"><button data-v="left">Left</button><button data-v="right">Right</button><button data-v="bottom">Bottom</button></div></div>
+    <div><div class="lbl">Slide bar</div><div class="seg" data-pref="barTop"><button data-v="false">Bottom</button><button data-v="true">Top</button></div></div>
+    <div><div class="lbl">Button size</div><div class="seg" data-pref="size"><button data-v="auto">Auto-fit</button><button data-v="s">Small</button><button data-v="m">Medium</button><button data-v="l">Large</button></div></div>
+  </div>
+  <div id="cuCols">
+    <section class="cuCol" data-list="side"><h3>Side toolbar</h3><div class="sub">First to last</div><div class="cuList"></div></section>
+    <section class="cuCol" data-list="bar"><h3 id="cuBarH">Bottom bar</h3><div class="sub">Left to right</div><div class="cuList"></div></section>
+    <section class="cuCol" data-list="extras"><h3>Extras menu</h3><div class="sub">Opens from the Extras button</div><div class="cuList"></div></section>
+    <section class="cuCol pal" data-list="all"><h3>All buttons</h3><div class="sub">Drag one onto a list to add it. Drag a button back here to remove it.</div><div class="cuList"></div></section>
+  </div>
+  <footer id="cuFoot"><span id="cuMsg"></span><span id="cuActs"></span></footer>
 </div>
 <div id="blank" hidden><span>Screen blanked. Tap anywhere to show it again.</span></div>
 <input type="file" id="fImg" accept="image/*" hidden>
@@ -525,6 +561,8 @@ const IC = {
   fitp:'<rect x="6" y="3" width="12" height="18" rx="1"/><path d="M9 8h6M9 12h6M9 16h4"/>',
   dual:'<rect x="2" y="5" width="9" height="14" rx="1"/><rect x="13" y="5" width="9" height="14" rx="1"/>',
   pin:'<path d="M9 3h6l-1 7 3.5 3.5h-11L10 10z"/><path d="M12 13.5V21"/>',
+  pen:'<path d="M4 20l4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11z"/><path d="M14.5 6.5l3 3"/>',
+  tune:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
   sort:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M13.5 17.5h7M17.5 14.5l3 3-3 3"/>'
 };
 const svg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ''}</svg>`;
@@ -543,7 +581,7 @@ const DEF_PENS = [
 const COLORS = ['#141517','#ffffff','#6b7280','#8b5a2b','#e02424','#f97316','#ffe600','#84cc16','#0f9d58','#14b8a6','#38bdf8','#1f5fd6','#7c3aed','#db2777'];
 let presets = LS.get('presets', null);
 if (!Array.isArray(presets) || !presets.length) presets = DEF_PENS.map(p => ({...p}));
-const prefs = Object.assign({side:'left', dash:'solid', end:'none', snap:true, eraser:48, text:40, bold:false, thumbs:true, pi:0, palm:true, magic:'fade', noRepeat:true, size:'auto', camRot:0, camId:'', dual:false}, LS.get('prefs', {}));
+const prefs = Object.assign({side:'left', dash:'solid', end:'none', snap:true, eraser:48, text:40, bold:false, thumbs:true, pi:0, palm:true, magic:'fade', noRepeat:true, size:'auto', camRot:0, camId:'', dual:false, barTop:false}, LS.get('prefs', {}));
 const savePrefs = () => LS.set('prefs', prefs), savePresets = () => LS.set('presets', presets);
 let pi = clamp(prefs.pi | 0, 0, presets.length - 1);
 const pen = () => presets[pi];
@@ -1120,20 +1158,16 @@ stage.addEventListener('wheel', e => {
 
 /* zoom buttons */
 function updZoom() {
-  $('#zLbl').textContent = view.mode === 'width' ? 'Width' : Math.round(view.s / fitPageS(curPage()) * 100) + '%';
-  $('#bFitW').classList.toggle('on', view.mode === 'width');
-  $('#bFitP').classList.toggle('on', view.mode === 'page');
+  const t = view.mode === 'width' ? 'Width' : Math.round(view.s / fitPageS(curPage()) * 100) + '%';
+  for (const b of C('zlbl')) b.textContent = t;
+  for (const b of C('fitw')) b.classList.toggle('on', view.mode === 'width');
+  for (const b of C('fitp')) b.classList.toggle('on', view.mode === 'page');
 }
-$('#bZin').addEventListener('click', () => zoomTo(view.s * 1.25));
-$('#bZout').addEventListener('click', () => zoomTo(view.s / 1.25));
-$('#zLbl').addEventListener('click', () => setMode('page'));
-$('#bFitW').addEventListener('click', () => setMode('width'));
-$('#bFitP').addEventListener('click', () => setMode('page'));
 
 /* ---------- history ---------- */
 const hist = [], fut = [];
 function pushHist(h) { hist.push(h); if (hist.length > 150) hist.shift(); fut.length = 0; updUndo(); }
-function updUndo() { $('#bUndo').disabled = !hist.length; $('#bRedo').disabled = !fut.length; }
+function updUndo() { for (const b of C('undo')) b.disabled = !hist.length; for (const b of C('redo')) b.disabled = !fut.length; }
 function changed(p) { if (p === curPage()) drawInk(); markThumb(p); save(); }
 function editPage(fn, p = curPage()) {
   const before = cloneObjs(p.objs); fn(p);
@@ -1186,7 +1220,7 @@ function activate(i) { commitText(); clearSel(); fx = []; doc.cur = i; show(); s
 function syncPair() {
   if (!dual.on) return;
   const n = doc.pages.length, c = doc.cur, a = pidx(dual.a), b = pidx(dual.b);
-  if (dual.pin && a < 0) { dual.pin = false; $('#bPin').classList.remove('on'); }
+  if (dual.pin && a < 0) { dual.pin = false; refreshToggles(); }
   if (dual.pin) {
     if (c !== a) dual.b = doc.pages[c].id;
     else if (b < 0) { const j = a + 1 < n ? a + 1 : a - 1; dual.b = j >= 0 ? doc.pages[j].id : null; }
@@ -1202,29 +1236,32 @@ function show() {
   const p = curPage(), changedPage = p.id !== shownId; shownId = p.id;
   layout(changedPage);
   if (changedPage && extrasOn.shade && !dual.on) { shade = {t:0, r:0, b:0, l:0}; placeShade(); }
-  const n = doc.pages.length, ia = pidx(dual.a), ib = pidx(dual.b);
-  $('#cnt').textContent = dual.on && ib >= 0 ? `${ia + 1} & ${ib + 1} / ${n}` : `${doc.cur + 1} / ${n}`;
-  for (const b of ['#bPrev', '#bPrev2']) $(b).disabled = target(-1) < 0;
-  for (const b of ['#bNext', '#bNext2']) $(b).disabled = target(1) < 0;
+  updNav();
   const other = dual.on ? (curSide() ? dual.a : dual.b) : null;
   for (const el of $$('.th')) { el.classList.toggle('on', el.dataset.id === p.id); el.classList.toggle('pair', el.dataset.id === other); }
   const on = $('.th.on'); if (on) on.scrollIntoView({block:'nearest'});
+}
+function updNav() {
+  const n = doc.pages.length, ia = pidx(dual.a), ib = pidx(dual.b);
+  const txt = dual.on && ib >= 0 ? `${ia + 1} & ${ib + 1} / ${n}` : `${doc.cur + 1} / ${n}`;
+  for (const c of $$('.cnt')) c.textContent = txt;
+  for (const b of C('prev')) b.disabled = target(-1) < 0;
+  for (const b of C('next')) b.disabled = target(1) < 0;
 }
 function setDual(on) {
   commitText(); clearSel(); fx = [];
   Object.assign(dual, {on, a:null, b:null, pin:false});
   if (on) { view.mode = 'page'; view.z = 1; }
   prefs.dual = on; savePrefs();
-  $('#app').classList.toggle('dual', on); $('#bDual').classList.toggle('on', on); $('#bPin').classList.remove('on');
+  $('#app').classList.toggle('dual', on); refreshToggles();
   fitUI(); shownId = null; show();
 }
-$('#bDual').addEventListener('click', () => setDual(!dual.on));
-$('#bPin').addEventListener('click', () => {
+function togglePin() {
   if (!dual.on) return;
-  dual.pin = !dual.pin; $('#bPin').classList.toggle('on', dual.pin);
+  dual.pin = !dual.pin; refreshToggles();
   if (dual.pin && curSide() === 0 && dual.b) activate(pidx(dual.b)); else show();
   toast(dual.pin ? 'Left slide pinned. Next and Back now change only the right side.' : 'Left slide unpinned');
-});
+}
 
 /* ---------- thumbnails ---------- */
 const tlist = $('#tlist');
@@ -1384,7 +1421,6 @@ $('#soDel').addEventListener('click', async () => {
 function sorterUndo(re) { re ? redo() : undo(); soOrder(); }
 $('#soUndo').addEventListener('click', () => sorterUndo(false));
 $('#soDone').addEventListener('click', closeSorter);
-$('#bSort').addEventListener('click', openSorter);
 $('#bSortList').addEventListener('click', openSorter);
 
 /* dragging a card: a lifted copy follows the finger and an orange bar shows where it will land */
@@ -1458,32 +1494,36 @@ function setTool(t) {
   if (t !== tool) commitText();
   tool = t;
   if (t !== 'select') clearSel();
-  for (const b of $$('.tool')) b.classList.toggle('on', b.dataset.tool === t);
+  markTools();
   renderSwatches();
   cvLive.style.cursor = t === 'text' ? 'text' : t === 'select' ? 'default' : 'crosshair';
   drawInk();
 }
+function markTools() { for (const b of $$('.tool')) b.classList.toggle('on', b.dataset.tool === tool); }
 function renderSwatches() {
-  $('#sws').innerHTML = presets.map((p, i) =>
+  const html = presets.map((p, i) =>
     `<button class="sw${i === pi ? ' cur' : ''}${i === pi && tool === 'pen' ? ' on' : ''}" data-i="${i}" data-pop-anchor title="${esc(p.n)}" aria-label="${esc(p.n)}"><i style="background:${esc(p.c)};opacity:${p.a};width:${Math.round(clamp(12 + p.w * 0.7, 12, 30))}px;height:${Math.round(clamp(12 + p.w * 0.7, 12, 30))}px"></i></button>`
-  ).join('') + '<button class="sw add" id="bAddPen" data-pop-anchor title="Add a new pen" aria-label="Add a new pen">+</button>';
+  ).join('') + '<button class="sw add" data-pop-anchor title="Add a new pen" aria-label="Add a new pen">+</button>';
+  $$('.sws').forEach((el, k) => { el.innerHTML = html; if (!k) el.querySelector('.add').id = 'bAddPen'; });
   if (uiReady) fitUI();
 }
 let swHold = 0, swHeld = false;
-const sws = $('#sws');
-sws.addEventListener('pointerdown', e => {
+// pens can sit in several places at once, so their events are handled for every pen group together
+document.addEventListener('pointerdown', e => {
+  const box = e.target.closest('.sws'); if (!box) return;
   if (editing) e.preventDefault();
   const b = e.target.closest('.sw[data-i]'); swHeld = false; if (!b) return;
   clearTimeout(swHold);
-  swHold = setTimeout(() => { swHeld = true; pi = +b.dataset.i; prefs.pi = pi; savePrefs(); renderSwatches(); openPenEditor(pi); }, 550);
+  swHold = setTimeout(() => { swHeld = true; pi = +b.dataset.i; prefs.pi = pi; savePrefs(); renderSwatches(); openPenEditor(pi, box); }, 550);
 });
-for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) sws.addEventListener(ev, () => clearTimeout(swHold));
-sws.addEventListener('click', e => {
+for (const ev of ['pointerup', 'pointercancel']) document.addEventListener(ev, () => clearTimeout(swHold));
+document.addEventListener('click', e => {
+  const box = e.target.closest('.sws'); if (!box) return;
   const b = e.target.closest('.sw'); if (!b) return;
   if (swHeld) { swHeld = false; return; }
-  if (b.id === 'bAddPen') {
+  if (b.classList.contains('add')) {
     presets.push({...pen(), n:'New pen'}); pi = presets.length - 1; prefs.pi = pi; savePrefs(); savePresets();
-    setTool('pen'); openPenEditor(pi); return;
+    setTool('pen'); openPenEditor(pi, box); return;
   }
   const i = +b.dataset.i;
   if (tool === 'select' && sel.length) {
@@ -1497,27 +1537,22 @@ sws.addEventListener('click', e => {
     if (editing) { editing.c = pen().c; styleTed(); }
     return;
   }
-  if (tool === 'pen' && i === pi) { if (openPopEl === $('#popPen')) closePops(); else openPenEditor(i); return; }
+  if (tool === 'pen' && i === pi) { if (openPopEl === $('#popPen')) closePops(); else openPenEditor(i, box); return; }
   pi = i; prefs.pi = pi; savePrefs(); setTool('pen');
 });
-for (const b of $$('.tool')) {
-  b.addEventListener('pointerdown', e => { if (editing && b.dataset.tool === 'text') e.preventDefault(); });
-  b.addEventListener('click', () => {
-    const t = b.dataset.tool, pop = {line:'#popLine', eraser:'#popEraser', text:'#popText', magic:'#popMagic'}[t];
-    if (tool === t && pop) { if (openPopEl === $(pop)) closePops(); else openPop($(pop), b); return; }
-    closePops(); setTool(t);
-  });
-}
 
 /* ---------- popovers ---------- */
 let openPopEl = null;
-function openPop(el, anchor, up) {
+function openPop(el, anchor) {
   closePops(); el.hidden = false; refreshSegs();
-  const a = anchor.getBoundingClientRect(), r = el.getBoundingClientRect();
+  if (!anchor || !anchor.isConnected || !anchor.getClientRects().length) anchor = $('#tools');
+  const a = anchor.getBoundingClientRect(), r = el.getBoundingClientRect(), inBar = anchor.closest('#bar');
   let x, y;
-  if (prefs.side === 'bottom' && anchor.closest('#tools')) up = true;
-  if (up) { x = a.left + a.width / 2 - r.width / 2; y = a.top - r.height - 10; }
-  else { const t = $('#tools').getBoundingClientRect(); x = prefs.side === 'right' ? t.left - r.width - 10 : t.right + 10; y = a.top; }
+  // popovers open beside the side toolbar, or above (or below) a horizontal bar
+  if (inBar || (prefs.side === 'bottom' && anchor.closest('#tools'))) {
+    x = a.left + a.width / 2 - r.width / 2;
+    y = inBar && prefs.barTop ? a.bottom + 10 : a.top - r.height - 10;
+  } else { const t = $('#tools').getBoundingClientRect(); x = prefs.side === 'right' ? t.left - r.width - 10 : t.right + 10; y = a.top; }
   el.style.left = clamp(x, 8, innerWidth - r.width - 8) + 'px';
   el.style.top = clamp(y, 8, innerHeight - r.height - 8) + 'px';
   openPopEl = el;
@@ -1534,7 +1569,7 @@ for (const s of $$('.seg[data-pref]')) s.addEventListener('click', e => {
   const v = b.dataset.v, k = s.dataset.pref;
   prefs[k] = v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v;
   savePrefs(); refreshSegs();
-  if (k === 'side') { applySide(); closePops(); }
+  if (k === 'side' || k === 'barTop') { syncLayoutPrefs(); applySide(); closePops(); if (!cuEl.hidden) renderCustom(); }
   if (k === 'size') fitUI();
   if (k === 'noRepeat') pickRound = null;
   if (editing && (k === 'text' || k === 'bold')) {
@@ -1545,7 +1580,7 @@ for (const s of $$('.seg[data-pref]')) s.addEventListener('click', e => {
 $('#popText').addEventListener('pointerdown', e => { if (editing) e.preventDefault(); });
 
 /* pen editor */
-function openPenEditor(i) {
+function openPenEditor(i, box) {
   const el = $('#popPen'), p = presets[i];
   el.innerHTML = `<h3>Edit pen</h3>
     <label class="fld">Name<input type="text" id="peName" maxlength="24" value="${esc(p.n)}"></label>
@@ -1589,7 +1624,8 @@ function openPenEditor(i) {
       presets = DEF_PENS.map(q => ({...q})); pi = 0; prefs.pi = 0; savePrefs(); savePresets(); renderSwatches();
     }
   });
-  const anchor = sws.children[i] || sws;
+  const grp = box && box.isConnected && box.getClientRects().length ? box : $$('.sws').find(b => b.getClientRects().length);
+  const anchor = grp ? grp.children[i] || grp : null;
   openPop(el, anchor); upd();
 }
 
@@ -1987,17 +2023,16 @@ async function doSnip(r) {
   busyOff();
 }
 /* ---------- slides ---------- */
-$('#bAdd').addEventListener('click', e => { if (openPopEl === $('#popAdd')) closePops(); else openPop($('#popAdd'), e.currentTarget, true); });
 const TPLS = [['plain', 'Blank'], ['grid', 'Grid'], ['lines', 'Lined'], ['dots', 'Dots'], ['graph', 'Graph paper'], ['hand', 'Handwriting'], ['staff', 'Music staff']];
 for (const box of $$('#popAdd .tpls')) {
   box.innerHTML = TPLS.map(([k, l]) => `<button data-tpl="${k}"><canvas width="160" height="90"></canvas>${l}</button>`).join('');
   box.querySelectorAll('canvas').forEach((c, i) => { const ctx = c.getContext('2d'); ctx.scale(160 / 1280, 90 / 720); drawTemplate(ctx, {w:1280, h:720, bg:{tpl:TPLS[i][0]}}); });
 }
-$('#bAdd').addEventListener('click', () => {
+function prepAdd() {
   const p = curPage(), tplPage = p.bg.kind === 'tpl';
   $('#bgChange').hidden = !tplPage;
   for (const b of $$('#popAdd [data-mode=change] button')) b.classList.toggle('on', tplPage && b.dataset.tpl === p.bg.tpl);
-}, true);
+}
 $('#popAdd').addEventListener('click', e => {
   const b = e.target.closest('[data-tpl]'); if (!b) return;
   const t = b.dataset.tpl, mode = b.closest('.tpls').dataset.mode;
@@ -2011,37 +2046,34 @@ $('#popAdd').addEventListener('click', e => {
   const np = blankPage(p.w, p.h, t);
   editPages(() => { doc.pages.splice(doc.cur + 1, 0, np); doc.cur++; });
 });
-$('#bDup').addEventListener('click', () => {
+function dupSlide() {
   commitText();
   const p = curPage(), np = {...p, id:uid(), objs:cloneObjs(p.objs)};
   editPages(() => { doc.pages.splice(doc.cur + 1, 0, np); doc.cur++; });
   toast('Slide duplicated');
-});
-$('#bDel').addEventListener('click', async () => {
+}
+async function delSlide() {
   commitText();
   if (!await ask('Delete this slide?', `Slide ${doc.cur + 1} will be removed. You can bring it back with Undo.`, [{l:'Cancel'}, {l:'Delete slide', v:1, cls:'warn'}])) return;
   editPages(() => {
     if (doc.pages.length === 1) { const p = curPage(); doc.pages = [blankPage(p.w, p.h)]; }
     else { doc.pages.splice(doc.cur, 1); if (doc.cur >= doc.pages.length) doc.cur--; }
   });
-});
-$('#bClear').addEventListener('click', async () => {
+}
+async function clearSlide() {
   commitText();
   // pictures (such as snips) stay; only writing is cleared
   if (!curPage().objs.some(o => o.t !== 'img')) { toast('This slide has no writing to clear.'); return; }
   if (!await ask('Clear this slide?', 'All ink, lines and text on this slide will be removed. Pictures stay. You can bring the writing back with Undo.', [{l:'Cancel'}, {l:'Clear writing', v:1, cls:'warn'}])) return;
   clearSel(); editPage(p => { p.objs = p.objs.filter(o => o.t === 'img'); });
-});
-function setThumbs(on) { prefs.thumbs = on; savePrefs(); $('#app').classList.toggle('nothumbs', !on); $('#bThumbs').classList.toggle('on', on); fitUI(); if (on) show(); }
-$('#bThumbs').addEventListener('click', () => setThumbs(!prefs.thumbs));
+}
+function setThumbs(on) { prefs.thumbs = on; savePrefs(); $('#app').classList.toggle('nothumbs', !on); refreshToggles(); fitUI(); if (on) show(); }
 $('#bHideThumbs').addEventListener('click', () => setThumbs(false));
-for (const [id, d] of [['#bPrev', -1], ['#bPrev2', -1], ['#bNext', 1], ['#bNext2', 1]]) $(id).addEventListener('click', () => go(d));
-$('#bUndo').addEventListener('click', undo);
-$('#bRedo').addEventListener('click', redo);
 
 addEventListener('keydown', e => {
   if (e.target === ted || ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
   const k = e.key, mod = e.ctrlKey || e.metaKey;
+  if (!cuEl.hidden) { if (k === 'Escape') closeCustom(); return; }
   if (!sorterEl.hidden) { if (k === 'Escape') closeSorter(); else if (mod && k.toLowerCase() === 'z') { e.preventDefault(); sorterUndo(e.shiftKey); } return; }
   if (mod && k.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
   else if (mod && k.toLowerCase() === 'y') { e.preventDefault(); redo(); }
@@ -2079,18 +2111,6 @@ const busyOff = () => { $('#load').hidden = true; };
 
 /* ---------- extras: shade, spotlight, timer, name picker, picture, blank ---------- */
 const extrasOn = {shade:false, spot:false, timer:false, picker:false};
-function markExtras() { for (const b of $$('#popExtras [data-x]')) b.classList.toggle('on', !!extrasOn[b.dataset.x]); }
-$('#bExtras').addEventListener('click', e => { if (openPopEl === $('#popExtras')) closePops(); else { markExtras(); openPop($('#popExtras'), e.currentTarget); } });
-$('#popExtras').addEventListener('click', e => {
-  const x = e.target.closest('[data-x]')?.dataset.x; if (!x) return;
-  closePops(); commitText();
-  if (x === 'shade') setShade(!extrasOn.shade);
-  else if (x === 'spot') setSpot(!extrasOn.spot);
-  else if (x === 'timer') showPanel('timer', !extrasOn.timer);
-  else if (x === 'picker') showPanel('picker', !extrasOn.picker);
-  else if (x === 'image') $('#fImg').click();
-  else if (x === 'blank') toggleBlank();
-});
 
 /* screen shade: covers the slide; drag any edge to reveal */
 const shadeEl = $('#shade');
@@ -2099,7 +2119,7 @@ function placeShade() {
   Object.assign(shadeEl.style, {top:shade.t + 'px', left:shade.l + 'px', right:shade.r + 'px', bottom:shade.b + 'px'});
   shadeEl.querySelector('span').hidden = view.W - shade.l - shade.r < 260 || view.H - shade.t - shade.b < 60;
 }
-function setShade(on) { extrasOn.shade = on; shadeEl.hidden = !on; if (on) { shade = {t:0, r:0, b:0, l:0}; placeShade(); } }
+function setShade(on) { extrasOn.shade = on; refreshToggles(); shadeEl.hidden = !on; if (on) { shade = {t:0, r:0, b:0, l:0}; placeShade(); } }
 for (const h of shadeEl.querySelectorAll('.sh')) {
   let d = null;
   h.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); h.setPointerCapture(e.pointerId); d = {e:h.dataset.e}; });
@@ -2121,7 +2141,7 @@ $('#shadeX').addEventListener('click', () => setShade(false));
 const spotEl = $('#spot');
 let spot = {x:0, y:0, r:160};
 function placeSpot() { Object.assign(spotEl.style, {left:spot.x - spot.r + 'px', top:spot.y - spot.r + 'px', width:spot.r * 2 + 'px', height:spot.r * 2 + 'px'}); }
-function setSpot(on) { extrasOn.spot = on; $('#spotWrap').hidden = !on; if (on) { spot = {x:view.W / 2, y:view.H / 2, r:Math.min(view.W, view.H) * 0.2}; placeSpot(); } }
+function setSpot(on) { extrasOn.spot = on; refreshToggles(); $('#spotWrap').hidden = !on; if (on) { spot = {x:view.W / 2, y:view.H / 2, r:Math.min(view.W, view.H) * 0.2}; placeSpot(); } }
 {
   let d = null;
   const start = (e, mode) => { e.preventDefault(); e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); d = {mode, x:e.clientX, y:e.clientY, s:{...spot}}; };
@@ -2142,7 +2162,7 @@ function setSpot(on) { extrasOn.spot = on; $('#spotWrap').hidden = !on; if (on) 
 
 /* floating panels (timer, name picker): drag by the title bar */
 function showPanel(id, on) {
-  const el = $('#' + id); extrasOn[id] = on; el.hidden = !on;
+  const el = $('#' + id); extrasOn[id] = on; el.hidden = !on; refreshToggles();
   if (id === 'timer' && !on) timerStop(true);
   if (on && !el.dataset.placed) {
     const r = stage.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
@@ -2352,7 +2372,6 @@ function camShot() {
   const ctx = c.getContext('2d'); ctx.translate(c.width / 2, c.height / 2); ctx.rotate(rot * Math.PI / 180); ctx.scale(k, k); ctx.drawImage(camVid, -vw / 2, -vh / 2);
   return {src:c.toDataURL('image/jpeg', 0.9), w:c.width, h:c.height};
 }
-$('#bCam').addEventListener('click', openCam);
 $('#camClose').addEventListener('click', closeCam);
 $('#camRot').addEventListener('click', () => { prefs.camRot = (prefs.camRot + 90) % 360; savePrefs(); });
 $('#camSwitch').addEventListener('click', async () => {
@@ -2421,7 +2440,6 @@ function replaceDoc(d) {
   bgCache.clear(); thumbBg.clear(); region = null; renderThumbList(); show(); persist(); gcPdfs();
 }
 
-$('#bFile').addEventListener('click', e => { if (openPopEl === $('#popFile')) closePops(); else openPop($('#popFile'), e.currentTarget); });
 $('#popFile').addEventListener('click', async e => {
   const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return;
   closePops(); commitText();
@@ -2429,34 +2447,38 @@ $('#popFile').addEventListener('click', async e => {
   else if (act === 'open') $('#fLesson').click();
   else if (act === 'save') saveLesson();
   else if (act === 'touchtest') showPanel('ttest', true);
+  else if (act === 'custom') openCustom();
   else if (act === 'install' && installEvt) { installEvt.prompt(); installEvt = null; $('#bInstall').hidden = true; }
   else if (act === 'export') exportPdf();
   else if (act === 'new') {
     if (isEmptyDoc() || await ask('Start a new lesson?', 'The current slides will be closed. Save a lesson file first if you want to keep them.', [{l:'Cancel'}, {l:'New lesson', v:1, cls:'warn'}])) replaceDoc(newDoc());
-  } else if (act === 'full') {
-    try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
-    catch { toast('Full screen is not available here.'); }
-  }
+  } else if (act === 'full') toggleFull();
 });
-function applySide() { $('#app').classList.toggle('right', prefs.side === 'right'); $('#app').classList.toggle('bottom', prefs.side === 'bottom'); fitUI(); }
-$('#bSide').addEventListener('click', () => { prefs.side = prefs.side === 'left' ? 'right' : 'left'; savePrefs(); applySide(); refreshSegs(); });
+async function toggleFull() {
+  try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
+  catch { toast('Full screen is not available here.'); }
+}
+function applySide() {
+  const app = $('#app'); app.classList.toggle('right', prefs.side === 'right'); app.classList.toggle('bottom', prefs.side === 'bottom');
+  app.classList.toggle('bartop', !!prefs.barTop); fitUI();
+}
+function switchSide() { prefs.side = prefs.side === 'left' ? 'right' : 'left'; savePrefs(); syncLayoutPrefs(); applySide(); refreshSegs(); }
 
 /* button size: a fixed size, or auto-fit shrinks the toolbar until nothing needs scrolling */
 function fitUI() {
   const app = $('#app'), t = $('#tools'), bar = $('#bar');
   const fixed = {s:0.8, m:1, l:1.25}[prefs.size];
   let k = fixed || 1.2;
-  app.style.setProperty('--k', k);
-  if (!fixed) {
-    const horiz = prefs.side === 'bottom';
-    while (k > 0.6 && (horiz ? t.scrollWidth > t.clientWidth + 1 : t.scrollHeight > t.clientHeight + 1)) {
-      k = Math.round((k - 0.05) * 100) / 100; app.style.setProperty('--k', k);
-    }
-  }
-  // drop labels only as needed: slide and zoom labels first, Undo/Redo/Clear labels last
-  bar.classList.remove('c1', 'compact');
-  if (bar.scrollWidth > bar.clientWidth + 1) bar.classList.add('c1');
-  if (bar.scrollWidth > bar.clientWidth + 1) bar.classList.add('compact');
+  const set = () => app.style.setProperty('--k', k), step = () => { k = Math.round((k - 0.05) * 100) / 100; set(); };
+  const horiz = prefs.side === 'bottom';
+  const toolsOver = () => horiz ? t.scrollWidth > t.clientWidth + 1 : t.scrollHeight > t.clientHeight + 1;
+  const barOver = () => bar.scrollWidth > bar.clientWidth + 1;
+  // drop bar labels only as needed: most labels first, Undo/Redo/Clear labels last
+  const labels = () => { bar.classList.remove('c1', 'compact'); if (barOver()) bar.classList.add('c1'); if (barOver()) bar.classList.add('compact'); };
+  set();
+  if (!fixed) while (k > 0.6 && toolsOver()) step();
+  labels();
+  if (!fixed) while (k > 0.6 && barOver()) { step(); labels(); }
 }
 let fitT = 0, uiReady = false;
 addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitUI, 150); });
@@ -2564,10 +2586,366 @@ async function exportPdf() {
   } catch (e) { busyOff(); console.error(e); toast('Export failed: ' + (e.message || e)); }
 }
 
+/* ---------- customizable toolbars: every button can go on the side toolbar, the top/bottom bar,
+   the Extras menu, or several of these at once; layouts are saved on this device ---------- */
+const ITEMS = {
+  file:{l:'File', ic:'file', t:'File: import, save, export, customize toolbars', pop:1, tb:1, req:1},
+  select:{l:'Select', ic:'select', tool:'select', t:'Select, move and resize'},
+  pens:{l:'Pens', ic:'pen', grp:1, tb:1, req:1, t:'Your pens: tap to use, tap again or hold to edit'},
+  line:{l:'Line', ic:'line', tool:'line', opt:1, pop:1, t:'Straight line (tap again for options)'},
+  shape:{l:'Shape', ic:'shape', tool:'shape', t:'Shape: draw roughly and it becomes a clean shape'},
+  eraser:{l:'Eraser', ic:'eraser', tool:'eraser', opt:1, pop:1, t:'Eraser (tap again for size)'},
+  text:{l:'Text', ic:'text', tool:'text', opt:1, pop:1, t:'Typed text (tap again for size)'},
+  snip:{l:'Snip', ic:'snip', tool:'snip', t:'Snip part of this page onto a new slide'},
+  magic:{l:'Magic', ic:'magic', tool:'magic', opt:1, pop:1, t:'Disappearing ink or laser pointer (tap again to switch)'},
+  extras:{l:'Extras', ic:'extras', pop:1, tb:1, t:'Opens the Extras menu'},
+  cam:{l:'Doc cam', ic:'camera', t:'Document camera: live view and capture to a new slide'},
+  side:{l:'Switch side', ic:'swap', t:'Move the side toolbar to the other side'},
+  undo:{l:'Undo', ic:'undo', t:'Undo (Ctrl+Z)', keep:1},
+  redo:{l:'Redo', ic:'redo', t:'Redo (Ctrl+Y)', keep:1},
+  clear:{l:'Clear', ic:'clear', t:'Clear all writing on this slide (pictures stay)', keep:1},
+  nav:{l:'Back, Next', ml:'Back, slide number, Next', ic:'next', grp:1, tb:1},
+  nav2:{l:'Back, Next', ml:'Back and Next (no number)', ic:'next', grp:1, tb:1},
+  add:{l:'New slide', ic:'add', pop:1, t:'Insert a new slide after this one'},
+  dup:{l:'Duplicate', ml:'Duplicate slide', ic:'dup', t:'Duplicate this slide'},
+  del:{l:'Delete', ml:'Delete slide', ic:'del', t:'Delete this slide'},
+  sort:{l:'Sort', ml:'Sort slides', ic:'sort', t:'Sort slides: see them all and drag to change the order'},
+  thumbs:{l:'Slides', ml:'Slide list', ic:'slides', t:'Show or hide the slide list'},
+  zoom:{l:'Zoom', ml:'Zoom out, %, zoom in', ic:'zin', grp:1, tb:1},
+  fitw:{l:'Fit width', ic:'fitw', t:'Fit the page width to the screen and scroll up and down'},
+  fitp:{l:'Whole page', ic:'fitp', t:'Show the whole page'},
+  dual:{l:'2 slides', ml:'Two slides side by side', ic:'dual', t:'Show two slides side by side'},
+  pin:{l:'Pin left', ml:'Pin left slide (in two-slide view)', ic:'pin', t:'Keep the left slide in place while Next and Back change the right one'},
+  shade:{l:'Shade', ml:'Screen shade', ic:'shade'},
+  spot:{l:'Spotlight', ic:'spot'},
+  timer:{l:'Timer', ic:'timer'},
+  picker:{l:'Names', ml:'Name picker', ic:'picker'},
+  image:{l:'Picture', ml:'Insert picture…', ic:'image'},
+  blank:{l:'Blank', ml:'Blank the screen', ic:'blank'},
+  full:{l:'Full screen', ic:'full'},
+  save:{l:'Save', ml:'Save lesson file', ic:'save'},
+  export:{l:'Export', ml:'Export to PDF', ic:'exp'},
+  sep:{l:'Divider', multi:1}
+};
+const PALETTE = Object.keys(ITEMS);
+const DEF_LAYOUT = () => ({
+  n:'My layout', pos:'left', barTop:false,
+  side:['file', 'sep', 'select', 'pens', 'line', 'shape', 'eraser', 'text', 'snip', 'magic', 'extras', 'cam', 'sep', 'side'],
+  bar:['nav', 'sep', 'undo', 'redo', 'clear', 'sep', 'add', 'dup', 'del', 'sort', 'thumbs', 'sep', 'zoom', 'fitw', 'fitp', 'dual', 'pin', 'sep', 'nav2'],
+  extras:['shade', 'spot', 'timer', 'picker', 'sep', 'image', 'blank']
+});
+const C = k => $$(`[data-cmd="${k}"]`);
+const itemName = id => ITEMS[id].ml || ITEMS[id].l;
+const canGo = (id, k) => !(k === 'extras' && ITEMS[id].tb);
+let layouts = LS.get('layouts', null);
+if (!layouts || !Array.isArray(layouts.all) || !layouts.all.length) layouts = {cur:0, all:[{...DEF_LAYOUT(), pos:prefs.side || 'left', barTop:!!prefs.barTop}]};
+const curLayout = () => layouts.all[layouts.cur];
+const saveLayouts = () => LS.set('layouts', layouts);
+/* repair a layout: known buttons only, no repeats within one place, and File, Pens and Extras always reachable */
+function cleanLayout(L) {
+  for (const k of ['side', 'bar', 'extras']) {
+    const seen = new Set();
+    L[k] = (Array.isArray(L[k]) ? L[k] : []).filter(id => {
+      if (!ITEMS[id] || !canGo(id, k)) return false;
+      if (id !== 'sep') { if (seen.has(id)) return false; seen.add(id); }
+      return true;
+    });
+  }
+  const onTb = id => L.side.includes(id) || L.bar.includes(id);
+  if (!onTb('file')) L.side.unshift('file');
+  if (!onTb('pens')) L.side.splice(L.side.indexOf('file') + 1, 0, 'pens');
+  let added = false;
+  if (L.extras.some(id => id !== 'sep') && !onTb('extras')) { L.side.push('extras'); added = true; }
+  if (!['left', 'right', 'bottom'].includes(L.pos)) L.pos = 'left';
+  L.barTop = !!L.barTop; L.n = String(L.n || 'Layout').slice(0, 30);
+  return added;
+}
+layouts.all.forEach(cleanLayout);
+layouts.cur = clamp(layouts.cur | 0, 0, layouts.all.length - 1);
+function syncLayoutPrefs() { curLayout().pos = prefs.side; curLayout().barTop = !!prefs.barTop; saveLayouts(); }
+function applyLayout() {
+  prefs.side = curLayout().pos; prefs.barTop = curLayout().barTop; savePrefs();
+  renderBars(); applySide(); refreshSegs();
+}
+
+/* one button, drawn to suit where it sits */
+const FIRST_ID = {file:'bFile', extras:'bExtras', cam:'bCam', side:'bSide', undo:'bUndo', redo:'bRedo', clear:'bClear', add:'bAdd', dup:'bDup', del:'bDel', sort:'bSort', thumbs:'bThumbs', fitw:'bFitW', fitp:'bFitP', dual:'bDual', pin:'bPin', zin:'bZin', zout:'bZout', zlbl:'zLbl'};
+function itemHTML(id, where) {
+  const it = ITEMS[id];
+  if (id === 'sep') return where === 'bar' ? '<i class="bsep" data-item="sep"></i>' : '<hr data-item="sep">';
+  if (id === 'pens') return '<div class="sws" data-item="pens" title="Pens: tap to use, tap again (or hold) to edit"></div>';
+  if (id === 'nav' || id === 'nav2')
+    return `<div class="grp navg" data-item="${id}"><button class="nav" data-cmd="prev" title="Previous slide">${svg('prev')}</button>${id === 'nav' ? '<span class="cnt"></span>' : ''}<button class="nav" data-cmd="next" title="Next slide">${svg('next')}</button></div>`;
+  if (id === 'zoom')
+    return `<div class="grp zoom" data-item="zoom"><button class="zb" data-cmd="zout" title="Zoom out (or pinch)">${svg('zout')}</button><button class="zlbl" data-cmd="zlbl" title="Back to whole page">100%</button><button class="zb" data-cmd="zin" title="Zoom in (or pinch)">${svg('zin')}</button></div>`;
+  const cls = where === 'side' ? 'tb' : where === 'bar' ? 'bb' : 'mi';
+  const extra = (it.tool ? ' tool' : '') + (it.opt && where !== 'menu' ? ' opt' : '') + (it.keep ? ' keep' : '');
+  const lab = where === 'menu' ? itemName(id) : it.l;
+  return `<button class="${cls}${extra}" data-item="${id}" data-cmd="${it.tool ? 'tool' : id}"${it.tool ? ` data-tool="${it.tool}"` : ''}${where === 'menu' ? ` data-x="${id}"` : ''}${it.pop ? ' data-pop-anchor' : ''} title="${esc(it.t || itemName(id))}">${svg(it.ic)}<span>${esc(lab)}</span></button>`;
+}
+function renderBars() {
+  const L = curLayout(), app = $('#app');
+  $('#tools').innerHTML = L.side.map(id => itemHTML(id, 'side')).join('');
+  $('#bar').innerHTML = L.bar.map(id => itemHTML(id, 'bar')).join('');
+  $('#popExtras').innerHTML = L.extras.map(id => itemHTML(id, 'menu')).join('') || '<div class="lbl">The Extras menu is empty. Add buttons to it with File → Customize toolbars.</div>';
+  app.classList.toggle('notools', !L.side.length); app.classList.toggle('nobar', !L.bar.length);
+  // the first copy of each button keeps a fixed id
+  const first = k => $(`#tools [data-cmd="${k}"], #bar [data-cmd="${k}"], #popExtras [data-cmd="${k}"]`);
+  for (const [k, id] of Object.entries(FIRST_ID)) { const el = first(k); if (el) el.id = id; }
+  C('prev').forEach((b, i) => { if (i < 2) b.id = i ? 'bPrev2' : 'bPrev'; });
+  C('next').forEach((b, i) => { if (i < 2) b.id = i ? 'bNext2' : 'bNext'; });
+  const cnt = $('.cnt'); if (cnt) cnt.id = 'cnt';
+  const sw = $('.sws'); if (sw) sw.id = 'sws';
+  renderSwatches(); refreshAll();
+  if (uiReady) fitUI();
+}
+function refreshToggles() {
+  const on = {dual:dual.on, pin:dual.pin, thumbs:prefs.thumbs !== false, shade:extrasOn.shade, spot:extrasOn.spot, timer:extrasOn.timer, picker:extrasOn.picker};
+  for (const [k, v] of Object.entries(on)) for (const b of C(k)) b.classList.toggle('on', !!v);
+}
+function refreshAll() { updUndo(); updNav(); updZoom(); markTools(); refreshToggles(); }
+
+/* what each button does */
+let lastMenuBtn = null;
+function togglePop(sel, a) { const el = $(sel); if (openPopEl === el) closePops(); else openPop(el, a); }
+const TOOL_POP = {line:'#popLine', eraser:'#popEraser', text:'#popText', magic:'#popMagic'};
+const RUN = {
+  file:a => { renderLaySeg(); togglePop('#popFile', a); },
+  extras:a => { lastMenuBtn = a; togglePop('#popExtras', a); },
+  tool:(a, el) => {
+    const t = el.dataset.tool, pop = TOOL_POP[t];
+    if (tool === t && pop) { if (openPopEl === $(pop)) closePops(); else openPop($(pop), a); return; }
+    closePops(); setTool(t);
+  },
+  cam:() => openCam(), side:() => switchSide(),
+  undo:() => undo(), redo:() => redo(), clear:() => clearSlide(),
+  prev:() => go(-1), next:() => go(1),
+  add:a => { prepAdd(); togglePop('#popAdd', a); }, dup:() => dupSlide(), del:() => delSlide(),
+  sort:() => openSorter(), thumbs:() => setThumbs(!prefs.thumbs),
+  zin:() => zoomTo(view.s * 1.25), zout:() => zoomTo(view.s / 1.25), zlbl:() => setMode('page'),
+  fitw:() => setMode('width'), fitp:() => setMode('page'),
+  dual:() => setDual(!dual.on), pin:() => togglePin(),
+  shade:() => setShade(!extrasOn.shade), spot:() => setSpot(!extrasOn.spot),
+  timer:() => showPanel('timer', !extrasOn.timer), picker:() => showPanel('picker', !extrasOn.picker),
+  image:() => $('#fImg').click(), blank:() => toggleBlank(), full:() => toggleFull(),
+  save:() => saveLesson(), export:() => exportPdf()
+};
+document.addEventListener('pointerdown', e => { if (editing && e.target.closest('[data-tool=text]')) e.preventDefault(); });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-cmd]'); if (!el || !el.closest('#tools, #bar, #popExtras')) return;
+  const c = el.dataset.cmd; let a = el;
+  if (el.closest('#popExtras')) {
+    // a menu row: close the menu; anything that opens a popover opens it from the Extras button
+    closePops(); if (c !== 'tool') commitText();
+    a = lastMenuBtn && lastMenuBtn.isConnected ? lastMenuBtn : $('#tools');
+  }
+  if (RUN[c]) RUN[c](a, el);
+});
+
+/* quick layout switcher in the File menu */
+function renderLaySeg() {
+  $('#layWrap').hidden = layouts.all.length < 2;
+  $('#laySeg').innerHTML = layouts.all.map((l, i) => `<button data-i="${i}"${i === layouts.cur ? ' class="on"' : ''}>${esc(l.n)}</button>`).join('');
+}
+$('#laySeg').addEventListener('click', e => {
+  const b = e.target.closest('[data-i]'); if (!b) return;
+  layouts.cur = +b.dataset.i; saveLayouts(); closePops(); applyLayout(); show();
+  toast('Toolbar layout: ' + curLayout().n);
+});
+
+/* ---------- the Customize toolbars screen ---------- */
+const cuEl = $('#custom');
+let cuSel = null, cuDrag = null;
+const barName = () => prefs.barTop ? 'Top bar' : 'Bottom bar';
+const listName = k => k === 'side' ? 'Side toolbar' : k === 'bar' ? barName() : k === 'extras' ? 'Extras menu' : 'All buttons';
+function openCustom() { closePops(); commitText(); cuSel = null; cuEl.hidden = false; renderCustom(); }
+function closeCustom() { endCuDrag(true); cuEl.hidden = true; fitUI(); show(); }
+function chipHTML(id, list, i) {
+  const L = curLayout();
+  const grip = `<b class="cg" aria-hidden="true">${svg('grip')}</b>`;
+  if (id === 'sep') return `<div class="chip div" data-list="${list}" data-i="${i}"><span>${list === 'all' ? 'Divider (add as many as you like)' : 'Divider'}</span>${grip}</div>`;
+  let used = '';
+  if (list === 'all') used = ['side', 'bar', 'extras'].filter(k => L[k].includes(id)).map(k => k === 'side' ? 'Side' : k === 'bar' ? (prefs.barTop ? 'Top' : 'Bottom') : 'Extras').join(' · ');
+  return `<div class="chip" data-list="${list}" data-i="${i}">${svg(ITEMS[id].ic)}<span>${esc(itemName(id))}</span>${used ? `<small>${used}</small>` : ''}${grip}</div>`;
+}
+const cuId = sel => sel.list === 'all' ? PALETTE[sel.i] : curLayout()[sel.list][sel.i];
+function renderCustom() {
+  const L = curLayout();
+  $('#cuLay').innerHTML = layouts.all.map((l, i) => `<option value="${i}"${i === layouts.cur ? ' selected' : ''}>${esc(l.n)}</option>`).join('');
+  if (document.activeElement !== $('#cuName')) $('#cuName').value = L.n;
+  $('#cuDelL').disabled = layouts.all.length < 2;
+  $('#cuBarH').textContent = barName();
+  for (const col of $$('.cuCol')) {
+    const k = col.dataset.list, ids = k === 'all' ? PALETTE : L[k];
+    col.querySelector('.cuList').innerHTML = ids.map((id, i) => chipHTML(id, k, i)).join('') + (ids.length ? '' : '<div class="cuEmpty">Empty. Drag buttons here.</div>') + '<div class="cuIns" hidden></div>';
+  }
+  if (cuSel) {
+    const el = $(`.cuCol[data-list="${cuSel.list}"] .chip[data-i="${cuSel.i}"]`);
+    if (el) el.classList.add('sel'); else cuSel = null;
+  }
+  const m = $('#cuMsg'), a = $('#cuActs');
+  if (!cuSel) { m.textContent = 'Drag buttons between the lists, or tap one for more choices. Changes save as you go; tap Done to see them.'; a.innerHTML = ''; }
+  else {
+    const id = cuId(cuSel), n = itemName(id);
+    if (cuSel.list === 'all') {
+      m.textContent = `${n}: add a copy to`;
+      a.innerHTML = ['side', 'bar', 'extras'].map(k => `<button class="btn" data-cu="add" data-k="${k}"${canGo(id, k) && (id === 'sep' || !L[k].includes(id)) ? '' : ' disabled'}>${listName(k)}</button>`).join('');
+    } else {
+      const len = L[cuSel.list].length;
+      m.textContent = `${n} (${listName(cuSel.list)})`;
+      a.innerHTML = `<button class="btn" data-cu="up"${cuSel.i ? '' : ' disabled'}>▲ Earlier</button><button class="btn" data-cu="down"${cuSel.i < len - 1 ? '' : ' disabled'}>Later ▼</button>`
+        + ['side', 'bar', 'extras'].filter(k => k !== cuSel.list).map(k => `<button class="btn" data-cu="move" data-k="${k}"${canGo(id, k) && (id === 'sep' || !L[k].includes(id)) ? '' : ' disabled'}>Move to ${listName(k)}</button>`).join('')
+        + `<button class="btn" data-cu="rm">Remove</button>`;
+    }
+  }
+  refreshSegs();
+}
+/* change the layout, check it, save it and redraw everything */
+function cuApply(fn) {
+  const L = curLayout(), ok = fn(L);
+  if (ok === false) return;
+  if (cleanLayout(L)) toast('The Extras button was added to the side toolbar so the Extras menu stays reachable.');
+  saveLayouts(); renderBars(); applySide(); renderCustom();
+}
+function cuRefuse(id, k) {
+  const L = curLayout();
+  if (!canGo(id, k)) { toast(`${itemName(id)} can only go on the side toolbar or the bar.`); return true; }
+  if (id !== 'sep' && L[k].includes(id)) { toast(`${itemName(id)} is already in the ${listName(k)}.`); return true; }
+  return false;
+}
+function cuRemovable(list, i) {
+  const L = curLayout(), id = L[list][i];
+  if (ITEMS[id].req && ['side', 'bar'].filter(k => L[k].includes(id)).length < 2 && list !== 'extras') {
+    toast(`${itemName(id)} must stay on the side toolbar or the bar.`); return false;
+  }
+  return true;
+}
+function cuAdd(id, k, at) {
+  if (cuRefuse(id, k)) return;
+  cuApply(L => { at = at == null ? L[k].length : at; L[k].splice(at, 0, id); cuSel = {list:k, i:at}; });
+}
+function cuMove(list, i, k, at) {
+  const L = curLayout(), id = L[list][i];
+  if (k === list) {
+    if (at == null) return;
+    cuApply(M => { const [x] = M[k].splice(i, 1); if (at > i) at--; M[k].splice(at, 0, x); cuSel = {list:k, i:at}; });
+    return;
+  }
+  if (cuRefuse(id, k)) return;
+  // moving File or Pens off one toolbar onto the other is fine; moving them anywhere else is checked
+  if (ITEMS[id].req && k === 'extras') return;
+  cuApply(M => { M[list].splice(i, 1); at = at == null ? M[k].length : at; M[k].splice(at, 0, id); cuSel = {list:k, i:at}; });
+}
+function cuRemove(list, i) {
+  if (!cuRemovable(list, i)) return;
+  cuApply(L => { L[list].splice(i, 1); cuSel = null; });
+}
+$('#cuActs').addEventListener('click', e => {
+  const b = e.target.closest('[data-cu]'); if (!b || !cuSel) return;
+  const act = b.dataset.cu, k = b.dataset.k, {list, i} = cuSel;
+  if (act === 'add') cuAdd(PALETTE[i], k);
+  else if (act === 'up') cuMove(list, i, list, i - 1);
+  else if (act === 'down') cuMove(list, i, list, i + 2);
+  else if (act === 'move') cuMove(list, i, k);
+  else if (act === 'rm') cuRemove(list, i);
+});
+$('#cuLay').addEventListener('change', e => { layouts.cur = +e.target.value; saveLayouts(); cuSel = null; applyLayout(); renderCustom(); });
+$('#cuName').addEventListener('input', e => {
+  curLayout().n = e.target.value.trim().slice(0, 30) || 'Layout'; saveLayouts();
+  const o = $('#cuLay').options[layouts.cur]; if (o) o.textContent = curLayout().n;
+});
+$('#cuNew').addEventListener('click', () => {
+  const copy = JSON.parse(JSON.stringify(curLayout())); copy.n = 'Layout ' + (layouts.all.length + 1);
+  layouts.all.push(copy); layouts.cur = layouts.all.length - 1; saveLayouts(); cuSel = null; applyLayout(); renderCustom();
+  toast('New layout, copied from the one you were using. Type a name for it at the top.');
+  $('#cuName').select();
+});
+$('#cuDelL').addEventListener('click', async () => {
+  if (layouts.all.length < 2) return;
+  if (!await ask('Delete this layout?', `"${curLayout().n}" will be removed. Your other layouts stay.`, [{l:'Cancel'}, {l:'Delete layout', v:1, cls:'warn'}])) return;
+  layouts.all.splice(layouts.cur, 1); layouts.cur = 0; saveLayouts(); cuSel = null; applyLayout(); renderCustom();
+});
+$('#cuReset').addEventListener('click', async () => {
+  if (!await ask('Reset this layout?', `"${curLayout().n}" goes back to the standard buttons and positions. Your other layouts stay.`, [{l:'Cancel'}, {l:'Reset', v:1, cls:'warn'}])) return;
+  layouts.all[layouts.cur] = {...DEF_LAYOUT(), n:curLayout().n}; saveLayouts(); cuSel = null; applyLayout(); renderCustom();
+});
+$('#cuDone').addEventListener('click', closeCustom);
+cuEl.addEventListener('contextmenu', e => e.preventDefault());
+
+/* dragging chips between the lists */
+function cuTarget(x, y) {
+  for (const col of $$('.cuCol')) {
+    const r = col.getBoundingClientRect();
+    if (x < r.left || x > r.right || y < r.top || y > r.bottom) continue;
+    const k = col.dataset.list, box = col.querySelector('.cuList');
+    if (k === 'all') return {k, col, box, at:0};
+    const chips = [...box.querySelectorAll('.chip')];
+    let at = chips.length;
+    for (let i = 0; i < chips.length; i++) { const c = chips[i].getBoundingClientRect(); if (y < c.top + c.height / 2) { at = i; break; } }
+    return {k, col, box, at, chips};
+  }
+  return null;
+}
+function cuShowTarget(t) {
+  for (const col of $$('.cuCol')) col.classList.toggle('drop', !!t && col === t.col);
+  for (const ins of $$('.cuIns')) ins.hidden = true;
+  if (!t || t.k === 'all') return;
+  const ins = t.box.querySelector('.cuIns'), c = t.chips;
+  ins.hidden = false;
+  ins.style.top = (c.length ? (t.at < c.length ? c[t.at].offsetTop - 5 : c[c.length - 1].offsetTop + c[c.length - 1].offsetHeight + 1) : 6) + 'px';
+}
+function cuAuto() {
+  const d = cuDrag; if (!d || !d.on) return;
+  const t = d.t;
+  if (t && t.k !== 'all') {
+    const r = t.box.getBoundingClientRect(), edge = 60;
+    const v = d.y < r.top + edge ? -(r.top + edge - d.y) / 4 : d.y > r.bottom - edge ? (d.y - r.bottom + edge) / 4 : 0;
+    if (v) { t.box.scrollTop += clamp(v, -18, 18); d.t = cuTarget(d.x, d.y); cuShowTarget(d.t); }
+  }
+  d.raf = requestAnimationFrame(cuAuto);
+}
+$('#cuCols').addEventListener('pointerdown', e => {
+  const el = e.target.closest('.chip'); if (!el || cuDrag) return;
+  if (e.target.closest('.cg') || e.pointerType === 'mouse') e.preventDefault();
+  const r = el.getBoundingClientRect();
+  // touch: a swipe up or down scrolls the list; a sideways drag, or any drag from the grip, picks the button up
+  cuDrag = {el, grip:!!e.target.closest('.cg') || e.pointerType === 'mouse', list:el.dataset.list, i:+el.dataset.i, pid:e.pointerId, x0:e.clientX, y0:e.clientY, x:e.clientX, y:e.clientY, dx:e.clientX - r.left, dy:e.clientY - r.top, on:false};
+});
+$('#cuCols').addEventListener('pointermove', e => {
+  const d = cuDrag; if (!d || e.pointerId !== d.pid) return;
+  d.x = e.clientX; d.y = e.clientY;
+  if (!d.on) {
+    if (Math.hypot(d.x - d.x0, d.y - d.y0) < 10) return;
+    if (!d.grip && Math.abs(d.y - d.y0) > Math.abs(d.x - d.x0)) { cuDrag = null; return; }
+    d.on = true;
+    try { d.el.setPointerCapture(d.pid); } catch {}
+    const g = d.el.cloneNode(true); g.id = 'cuGhost'; g.style.width = d.el.offsetWidth + 'px'; document.body.append(g); d.ghost = g;
+    if (d.list !== 'all') d.el.classList.add('lift');
+    d.raf = requestAnimationFrame(cuAuto);
+  }
+  d.ghost.style.transform = `translate(${d.x - d.dx}px,${d.y - d.dy}px)`;
+  d.t = cuTarget(d.x, d.y); cuShowTarget(d.t);
+});
+function endCuDrag(cancel) {
+  const d = cuDrag; if (!d) return; cuDrag = null;
+  cancelAnimationFrame(d.raf); if (d.ghost) d.ghost.remove(); d.el.classList.remove('lift'); cuShowTarget(null);
+  if (cancel) return;
+  if (!d.on) { // a tap selects
+    cuSel = cuSel && cuSel.list === d.list && cuSel.i === d.i ? null : {list:d.list, i:d.i};
+    renderCustom(); return;
+  }
+  const t = d.t; if (!t) return;
+  if (d.list === 'all') { if (t.k !== 'all') cuAdd(PALETTE[d.i], t.k, t.at); }
+  else if (t.k === 'all') cuRemove(d.list, d.i);
+  else cuMove(d.list, d.i, t.k, t.at);
+}
+$('#cuCols').addEventListener('pointerup', e => { if (cuDrag && e.pointerId === cuDrag.pid) endCuDrag(false); });
+$('#cuCols').addEventListener('pointercancel', e => { if (cuDrag && e.pointerId === cuDrag.pid) endCuDrag(true); });
+
 /* ---------- start ---------- */
 window.__lb = {kinds:() => curPage().objs.map(o => o.t + (o.p ? o.p.length / 2 : '')), sel:() => sel.length, page:() => { const r = stage.getBoundingClientRect(), p = curPage(); return {x:r.left + view.ox, y:r.top + view.oy, width:p.w * view.s, height:p.h * view.s, mode:view.mode, vs:view.vs, hs:view.hs, objs:p.objs.length, cur:doc.cur, ids:doc.pages.map(q => q.id)}; }, dual:() => ({...dual, ia:pidx(dual.a), ib:pidx(dual.b)})};
 (async () => {
-  setThumbs(prefs.thumbs !== false); applySide(); setTool('pen'); refreshSegs(); updUndo();
+  applyLayout(); setThumbs(prefs.thumbs !== false); setTool('pen'); refreshSegs(); updUndo();
   let restored = false;
   try {
     const d = await idbGet('doc');
