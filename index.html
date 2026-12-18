@@ -42,6 +42,8 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .tx:active,.tname:active{opacity:1;background:rgba(255,255,255,.08)}
 #tabAdd{flex:none;width:46px;height:40px;border-radius:10px 10px 0 0;font-size:28px;line-height:1;color:#c9ccd1}
 #tabAdd:active{background:#3a3d42}
+#app.fs #tabs{display:none}
+@media (display-mode:fullscreen){#tabs{display:none}}
 #tabs.one{height:38px}#tabs.one .tab,#tabs.one #tabAdd{height:32px}#tabs.one .tname{font-size:14px}
 #closedList button{align-items:center}
 #closedList span{display:flex;flex-direction:column;min-width:0}
@@ -2898,6 +2900,8 @@ $('#popFile').addEventListener('click', async e => {
     replaceDoc(newDoc(), true);
   } else if (act === 'full') toggleFull();
 });
+// in full screen the lesson tabs are hidden to give the slide more room
+document.addEventListener('fullscreenchange', () => { $('#app').classList.toggle('fs', !!document.fullscreenElement); closePops(); });
 async function toggleFull() {
   try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
   catch { toast('Full screen is not available here.'); }
