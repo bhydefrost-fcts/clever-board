@@ -20,32 +20,80 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 [hidden]{display:none!important}
 
-#app{--k:1;--tw:calc(92px*var(--k));--bh:calc(78px*var(--k));display:grid;grid-template-columns:var(--tw) minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) var(--bh);height:100vh;height:100dvh}
-#app.notools{--tw:0px}#app.notools #tools{display:none}
-#app.nobar{--bh:0px}#app.nobar #bar{display:none}
-#tools{grid-column:1;grid-row:1/3;background:var(--al);border-right:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;gap:2px;padding:calc(8px*var(--k)) 4px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
-#stage{grid-column:2;grid-row:1;position:relative;overflow:hidden;touch-action:none}
-#thumbs{grid-column:3;grid-row:1/3;width:236px;background:var(--al);border-left:1px solid var(--ln);display:flex;flex-direction:column}
-#bar{grid-column:2;grid-row:2;background:var(--al);border-top:1px solid var(--ln);display:flex;align-items:center;gap:4px;padding:0 10px;overflow-x:auto;scrollbar-width:none}
-#app.bartop{grid-template-rows:var(--bh) minmax(0,1fr)}
-#app.bartop #stage{grid-row:2}
-#app.bartop #bar{grid-row:1;border-top:0;border-bottom:1px solid var(--ln)}
-#bar .grp{flex:none}
-#app.right{grid-template-columns:auto minmax(0,1fr) var(--tw)}
-#app.right #tools{grid-column:3;border-right:0;border-left:1px solid var(--ln)}
-#app.right #thumbs{grid-column:1;border-left:0;border-right:1px solid var(--ln)}
+#app{--k:1;--tw:calc(92px*var(--k));--bh:calc(78px*var(--k));display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100dvh}
+#app.notools #tools{display:none}
+#app.nobar #bar{display:none}
+/* toolbars A (#tools) and B (#bar): vertical on the left or right, horizontal on the top or bottom */
+.tbar{background:var(--al);display:flex;align-items:center;scrollbar-width:none}
+.tbar::-webkit-scrollbar{display:none}
+.tbar.vt{width:var(--tw);flex-direction:column;gap:2px;padding:calc(8px*var(--k)) 4px;overflow-y:auto;overflow-x:hidden}
+.tbar.hz{height:var(--bh);flex-direction:row;gap:4px;padding:0 10px;overflow-x:auto;overflow-y:hidden}
+.tbar[data-pos=left]{border-right:1px solid var(--ln)}.tbar[data-pos=right]{border-left:1px solid var(--ln)}
+.tbar[data-pos=top]{border-bottom:1px solid var(--ln)}.tbar[data-pos=bottom]{border-top:1px solid var(--ln)}
+#main{display:flex;flex-direction:column;min-width:0;min-height:0}
+#stage{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none}
+#tabs{flex:none;display:flex;align-items:flex-end;gap:4px;height:46px;padding:6px 8px 0;background:#1d1e21}
+#tabList{display:flex;align-items:flex-end;gap:4px;height:100%;min-width:0;overflow-x:auto;scrollbar-width:none}
+#tabList::-webkit-scrollbar{display:none}
+.tab{display:flex;align-items:center;flex:none;max-width:300px;height:40px;border-radius:10px 10px 0 0;background:#3a3d42;color:#c9ccd1}
+.tab.on{background:var(--stage);color:#fff;box-shadow:inset 0 3px 0 var(--acc)}
+.tname{flex:1;min-width:0;height:100%;padding:0 6px 0 16px;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.tx{flex:none;width:40px;height:100%;font-size:24px;line-height:1;color:inherit;opacity:.65}
+.tx:active,.tname:active{opacity:1;background:rgba(255,255,255,.08)}
+#tabAdd{flex:none;width:46px;height:40px;border-radius:10px 10px 0 0;font-size:28px;line-height:1;color:#c9ccd1}
+#tabAdd:active{background:#3a3d42}
+#tabs.one{height:38px}#tabs.one .tab,#tabs.one #tabAdd{height:32px}#tabs.one .tname{font-size:14px}
+#closedList button{align-items:center}
+#closedList span{display:flex;flex-direction:column;min-width:0}
+#closedList b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#closedList small{color:var(--mut);font-size:13px;font-weight:400}
+#popTabs{width:340px}
+#popCopy{z-index:27;width:340px}
+#cropper{position:fixed;inset:0;z-index:30;background:#16171a;display:flex;flex-direction:column;touch-action:none}
+#cropper header{display:flex;align-items:center;gap:10px;padding:12px 16px;color:#fff;font-size:20px;font-weight:600}
+#cropper header .sp{flex:1}
+#cropper header .btn{min-height:56px;font-size:18px;padding:0 24px;background:#3a3d42;color:#fff}
+#cropper header .btn.pri{background:var(--acc)}
+#cropper header .btn:disabled{opacity:.4}
+#cropArea{flex:1;position:relative}
+#cropImg{position:fixed;opacity:.35;pointer-events:none}
+#cropBox{position:fixed;outline:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5);background-repeat:no-repeat;cursor:move;touch-action:none}
+#cropBox i{position:absolute;pointer-events:none;border:0 solid rgba(255,255,255,.55)}
+#cropBox .g1{left:33.3%;right:33.3%;top:0;bottom:0;border-width:0 1px}
+#cropBox .g2{top:33.3%;bottom:33.3%;left:0;right:0;border-width:1px 0}
+#cropBox b{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;touch-action:none}
+#cropBox b::after{content:"";position:absolute;inset:18px;background:#fff;border-radius:50%;box-shadow:0 1px 5px rgba(0,0,0,.6)}
+#cropBox b[data-h=nw]{left:0;top:0;cursor:nwse-resize}#cropBox b[data-h=n]{left:50%;top:0;cursor:ns-resize}#cropBox b[data-h=ne]{left:100%;top:0;cursor:nesw-resize}
+#cropBox b[data-h=e]{left:100%;top:50%;cursor:ew-resize}#cropBox b[data-h=se]{left:100%;top:100%;cursor:nwse-resize}#cropBox b[data-h=s]{left:50%;top:100%;cursor:ns-resize}
+#cropBox b[data-h=sw]{left:0;top:100%;cursor:nesw-resize}#cropBox b[data-h=w]{left:0;top:50%;cursor:ew-resize}
+.cropTip{color:#c9ccd1;text-align:center;padding:10px 16px 16px;font-size:15px}
+#popShape{width:380px}
+#popFile{width:350px}
+#popShape .cols{grid-template-columns:repeat(8,1fr);gap:5px}
+#popShape .lbl{margin:8px 0 5px}
+#polySides{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#polySides button{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 0 2px;border-radius:10px;background:var(--al);font-size:14px;font-weight:600}
+#polySides button svg{width:30px;height:30px;stroke-width:2.2}
+#polySides button.on{background:var(--ink);color:#fff}
+.cl.same{grid-column:span 3;aspect-ratio:auto;border-radius:20px;font-size:13px;background:var(--al);box-shadow:inset 0 0 0 1px var(--ln)}
+.cl.same.on{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--acc)}
+.polyHint{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:14px;color:var(--mut)}
+#polyPrev svg{width:64px;height:64px;display:block}
+#thumbs{width:236px;background:var(--al);border-left:1px solid var(--ln);display:flex;flex-direction:column}
+#thumbs[data-side=left]{border-left:0;border-right:1px solid var(--ln)}
 #app.nothumbs #thumbs{display:none}
 
 .tb{width:calc(78px*var(--k));min-height:calc(60px*var(--k));border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:max(11px,calc(13px*var(--k)));line-height:1.15;position:relative;flex:none}
 .tb:active{background:var(--al2)}
 .tb.on{background:var(--ink);color:#fff}
-.tb.opt::after{content:"";position:absolute;right:7px;bottom:7px;border:5px solid transparent;border-right-color:currentColor;border-bottom-color:currentColor;opacity:.55}
+.bb{position:relative}
+.tb.opt::after,.bb.opt::after{content:"";position:absolute;right:7px;bottom:7px;border:5px solid transparent;border-right-color:currentColor;border-bottom-color:currentColor;opacity:.55}
 .tb:disabled{opacity:.3}
-#tools hr{width:calc(60px*var(--k));border:0;border-top:1px solid var(--ln);margin:calc(6px*var(--k)) 0;flex:none}
+.vt hr{width:calc(60px*var(--k));border:0;border-top:1px solid var(--ln);margin:calc(6px*var(--k)) 0;flex:none}
 .tb svg{width:calc(28px*var(--k));height:calc(28px*var(--k))}
 .sws{display:grid;grid-template-columns:repeat(2,calc(40px*var(--k)));gap:calc(6px*var(--k));padding:calc(6px*var(--k)) 0;justify-content:center;flex:none}
 .sw{width:calc(40px*var(--k));height:calc(40px*var(--k));border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
-.sw i{display:block;width:30px;height:30px;border-radius:50%;scale:var(--k)}
+.sw i{display:block;width:calc(var(--d,30px)*var(--k));height:calc(var(--d,30px)*var(--k));border-radius:50%;flex:none}
 .sw.cur{box-shadow:0 0 0 3px var(--ink)}
 .sw.on{box-shadow:0 0 0 4px var(--acc)}
 .sw.add{font-size:26px;line-height:1;color:var(--mut)}
@@ -67,28 +115,27 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .acts button.on{background:var(--acc)}
 .acts button{background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;font-size:15px;white-space:nowrap;box-shadow:0 1px 6px rgba(0,0,0,.35)}
 
-#bar .grp,#tools .grp{display:flex;align-items:center;gap:6px;flex:none}
-#tools .grp{flex-direction:column;gap:4px;margin:2px 0}
-#app.bottom #tools .grp{flex-direction:row}
+.tbar .grp{display:flex;align-items:center;gap:6px;flex:none}
+.vt .grp{flex-direction:column;gap:4px;margin:2px 0}
 .bb{display:flex;align-items:center;gap:6px;padding:0 calc(14px*var(--k));height:calc(56px*var(--k));border-radius:12px;font-size:max(13px,calc(15px*var(--k)));flex:none;white-space:nowrap}
-#bar svg{width:calc(28px*var(--k));height:calc(28px*var(--k))}
-#bar.c1 .bb:not(.keep) span,#bar.compact .bb span{display:none}
+.hz svg{width:calc(28px*var(--k));height:calc(28px*var(--k))}
+.hz.c1 .bb:not(.keep) span,.hz.compact .bb span{display:none}
 .bb:disabled{opacity:.3}
 .bb:active,.nav:active{background:var(--al2)}
 .bb.on{background:var(--ink);color:#fff}
 .bsep{flex:1 1 4px;min-width:4px;align-self:stretch;background:linear-gradient(var(--ln),var(--ln)) center/1px 46% no-repeat}
-#bar .sws,#app.bottom #tools .sws{grid-template-columns:none;grid-auto-flow:column;grid-template-rows:calc(40px*var(--k));padding:0 6px}
+.hz .sws{grid-template-columns:none;grid-auto-flow:column;grid-template-rows:calc(40px*var(--k));padding:0 6px}
 .zoom{gap:4px}
 .zoom .zb{width:calc(52px*var(--k));height:calc(56px*var(--k));border-radius:12px;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
 .zoom .zb:active{background:var(--al2)}
-#tools .zoom .zb{height:calc(48px*var(--k))}
+.vt .zoom .zb{height:calc(48px*var(--k))}
 .zlbl{min-width:calc(70px*var(--k));height:calc(56px*var(--k));font-size:calc(17px*var(--k));font-weight:600;font-variant-numeric:tabular-nums;border-radius:12px}
-#tools .zlbl{height:calc(36px*var(--k));min-width:0}
+.vt .zlbl{height:calc(36px*var(--k));min-width:0}
 .nav{width:calc(64px*var(--k));height:calc(60px*var(--k));border-radius:12px;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
 .nav svg{width:calc(34px*var(--k));height:calc(34px*var(--k));stroke-width:2.6}
 .nav:disabled{opacity:.35}
 .cnt{font-size:calc(19px*var(--k));font-weight:600;min-width:84px;text-align:center;font-variant-numeric:tabular-nums}
-#tools .cnt{font-size:calc(15px*var(--k));min-width:0;max-width:calc(80px*var(--k));line-height:1.2}
+.vt .cnt{font-size:calc(15px*var(--k));min-width:0;max-width:calc(80px*var(--k));line-height:1.2}
 #app.dual [data-item=zoom],#app.dual [data-item=fitw],#app.dual [data-item=fitp],#app:not(.dual) [data-item=pin]{display:none!important}
 
 #thumbs header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 8px;font-weight:600}
@@ -139,15 +186,6 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 @keyframes sp{to{transform:rotate(360deg)}}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 16px 12px 20px;border-radius:12px;z-index:35;display:flex;gap:14px;align-items:center;font-size:16px;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:calc(100vw - 32px)}
 #toast button{color:var(--acc);font-weight:700;padding:8px}
-#app.bottom{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto var(--bh)}
-#app.bottom.bartop{grid-template-rows:var(--bh) minmax(0,1fr) auto}
-#app.bottom.bartop #bar{grid-row:1}#app.bottom.bartop #stage{grid-row:2}#app.bottom.bartop #tools{grid-row:3}
-#app.bottom #stage{grid-column:1;grid-row:1}
-#app.bottom #thumbs{grid-column:2;grid-row:1/4;border-left:1px solid var(--ln)}
-#app.bottom #tools{grid-column:1;grid-row:2;flex-direction:row;border-right:0;border-top:1px solid var(--ln);overflow-x:auto;overflow-y:hidden;padding:4px 8px}
-#app.bottom #bar{grid-column:1;grid-row:3}
-#app.bottom #tools hr{width:0;height:48px;border-top:0;border-left:1px solid var(--ln);margin:0 6px}
-#app.bottom .tb{width:calc(72px*var(--k))}
 .tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tpls button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px 8px;border-radius:10px;font-size:14px}
 .tpls button:active,.tpls button.on{background:var(--al)}
@@ -155,6 +193,8 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 #popAdd{width:360px}
 #popMagic{width:330px}
 .menu button.on{background:var(--al);font-weight:600}
+.menu .seg button{min-height:44px;padding:0 4px;font-size:15px;justify-content:center;text-align:center;gap:0}
+.menu .seg button.on{background:var(--ink);color:#fff;font-weight:400}
 #shade{position:absolute;z-index:5;background:#3f434a;background-image:repeating-linear-gradient(45deg,transparent 0 18px,rgba(255,255,255,.04) 18px 36px);touch-action:none;display:grid;place-items:center;color:#cfd2d7;font-size:16px;min-width:0;min-height:0;overflow:visible}
 #shade span{pointer-events:none;padding:8px}
 .sh{position:absolute;background:var(--al);border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.5);touch-action:none}
@@ -233,7 +273,7 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .cuOpts{display:flex;flex-wrap:wrap;gap:4px 24px;padding:2px 16px 10px;border-bottom:1px solid var(--ln)}
 .cuOpts .lbl{font-size:14px;color:var(--mut);margin:8px 0 4px}
 .cuOpts .seg{background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
-.cuOpts .seg button{padding:0 14px;white-space:nowrap}
+.cuOpts .seg button{padding:0 16px;white-space:nowrap;flex:none;min-width:64px}
 #cuCols{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:14px 16px}
 .cuCol{display:flex;flex-direction:column;min-height:0;background:#fff;border-radius:14px;box-shadow:inset 0 0 0 1px var(--ln)}
 .cuCol.pal{background:#f6f6f7}
@@ -278,14 +318,16 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 </head>
 <body>
 <div id="app">
-  <nav id="tools" aria-label="Tools"></nav>
+  <nav id="tools" class="tbar vt" data-pos="left" aria-label="Toolbar A"></nav>
 
+  <div id="main">
+  <div id="tabs" aria-label="Open lessons"><div id="tabList"></div><button id="tabAdd" data-pop-anchor title="New tab: blank lesson, PDF, lesson file, or reopen a closed one" aria-label="New tab">+</button></div>
   <main id="stage">
     <canvas id="bg"></canvas>
     <canvas id="ink"></canvas>
     <canvas id="live"></canvas>
     <textarea id="ted" hidden wrap="off" spellcheck="false" autocomplete="off"></textarea>
-    <div id="selbox" hidden><div class="acts"><button id="sDel">Delete</button><button id="sDup">Duplicate</button><button id="sEdit">Edit text</button><button id="sClone">Infinite cloner</button></div><div class="h" title="Drag to resize"></div></div>
+    <div id="selbox" hidden><div class="acts"><button id="sDel">Delete</button><button id="sDup">Duplicate</button><button id="sEdit">Edit text</button><button id="sCrop" hidden>Crop</button><button id="sClone">Infinite cloner</button></div><div class="h" title="Drag to resize"></div></div>
     <div id="shade" hidden><b class="sh t" data-e="t"></b><b class="sh b" data-e="b"></b><b class="sh l" data-e="l"></b><b class="sh r" data-e="r"></b><span>Screen shade: drag an edge to reveal</span><button class="x" id="shadeX" aria-label="Remove screen shade">×</button></div>
     <div id="spotWrap" hidden><div id="spot"><b id="spotH" title="Drag to resize"></b></div><button class="x" id="spotX" aria-label="Turn off spotlight">×</button></div>
     <div id="cam" hidden>
@@ -304,13 +346,14 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
     <div class="sbar" id="vbar" hidden><i></i></div>
     <div class="sbar" id="hbar" hidden><i></i></div>
   </main>
+  </div>
 
   <aside id="thumbs" aria-label="Slides">
     <header><span id="tcount">Slides</span><span><button id="bSortList">Sort</button><button id="bHideThumbs">Hide</button></span></header>
     <div id="tlist"></div>
   </aside>
 
-  <footer id="bar" aria-label="Slide controls"></footer>
+  <footer id="bar" class="tbar hz" data-pos="bottom" aria-label="Toolbar B"></footer>
 </div>
 
 <div class="pop menu" id="popFile" hidden>
@@ -319,7 +362,7 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
   <hr>
   <button data-act="save" data-ic="save">Save lesson file</button>
   <button data-act="open" data-ic="open">Open lesson file…</button>
-  <button data-act="new" data-ic="newdoc">New lesson</button>
+  <button data-act="new" data-ic="newdoc">New lesson (new tab)</button>
   <hr>
   <button data-act="full" data-ic="full">Full screen</button>
   <button data-act="install" data-ic="install" id="bInstall" hidden>Install as an app</button>
@@ -328,14 +371,39 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
   <div id="layWrap" hidden><div class="lbl">Toolbar layout</div><div class="seg" id="laySeg"></div></div>
   <div class="lbl">Button size</div>
   <div class="seg" data-pref="size"><button data-v="auto">Auto-fit</button><button data-v="s">Small</button><button data-v="m">Medium</button><button data-v="l">Large</button></div>
-  <div class="lbl">Side toolbar</div>
-  <div class="seg" data-pref="side"><button data-v="left">Left</button><button data-v="right">Right</button><button data-v="bottom">Bottom</button></div>
-  <div class="lbl">Slide bar</div>
-  <div class="seg" data-pref="barTop"><button data-v="false">Bottom</button><button data-v="true">Top</button></div>
+  <div class="lbl">Toolbar A</div>
+  <div class="seg" data-pref="posA"><button data-v="left">Left</button><button data-v="right">Right</button><button data-v="top">Top</button><button data-v="bottom">Bottom</button></div>
+  <div class="lbl">Toolbar B</div>
+  <div class="seg" data-pref="posB"><button data-v="left">Left</button><button data-v="right">Right</button><button data-v="top">Top</button><button data-v="bottom">Bottom</button></div>
   <hr>
   <button data-act="touchtest" data-ic="hand">Touch test…</button>
   <div class="lbl">Palm or fist erases</div>
   <div class="seg" data-pref="palm"><button data-v="true">On</button><button data-v="false">Off</button></div>
+</div>
+
+<div id="cropper" hidden>
+  <header><span>Crop picture</span><span class="sp"></span><button class="btn" id="cropReset">Show all</button><button class="btn" id="cropCancel">Cancel</button><button class="btn pri" id="cropDone">Done</button></header>
+  <div id="cropArea"><img id="cropImg" alt=""><div id="cropBox" data-h="move"><i class="g1"></i><i class="g2"></i>
+    <b data-h="nw"></b><b data-h="n"></b><b data-h="ne"></b><b data-h="e"></b><b data-h="se"></b><b data-h="s"></b><b data-h="sw"></b><b data-h="w"></b></div></div>
+  <div class="cropTip">Drag the corners or edges to crop. Drag inside to move. The hidden parts are kept, so you can crop again to bring them back.</div>
+</div>
+
+<div class="pop" id="popShape" hidden>
+  <h3>Shape</h3>
+  <div class="seg" data-pref="shapeMode"><button data-v="draw">Draw a shape</button><button data-v="poly">Regular polygon</button></div>
+  <div class="lbl" id="shDraw">Draw roughly and it becomes clean: a straight line, a circle or oval, or a shape with 3 to 8 sides. Uses the color and thickness of the selected pen.</div>
+  <div id="shPoly">
+    <div class="lbl">Sides</div>
+    <div id="polySides"></div>
+    <div class="lbl">Border color</div>
+    <div class="cols" id="polyCols"></div>
+    <div class="lbl">Border</div>
+    <div class="seg" data-pref="polyW"><button data-v="3">Thin</button><button data-v="6">Medium</button><button data-v="12">Thick</button></div>
+    <div class="lbl">Fill</div>
+    <div class="seg" data-pref="polyFill"><button data-v="none">None</button><button data-v="light">Light</button><button data-v="solid">Solid</button></div>
+    <div id="polyFillWrap"><div class="lbl">Fill color</div><div class="cols" id="polyFCols"></div></div>
+    <div class="polyHint"><span id="polyPrev"></span><span>Drag on the slide to draw it, or tap to drop one.</span></div>
+  </div>
 </div>
 
 <div class="pop" id="popLine" hidden>
@@ -382,6 +450,18 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 <div class="pop menu" id="popExtras" hidden></div>
 
 <div class="pop" id="popPen" hidden></div>
+<div class="pop menu" id="popTabs" hidden>
+  <button data-tact="new" data-ic="newdoc">New blank lesson</button>
+  <button data-tact="pdf" data-ic="pdf">Import PDF…</button>
+  <button data-tact="open" data-ic="open">Open lesson file…</button>
+  <div id="closedWrap" hidden><hr><div class="lbl">Recently closed</div><div id="closedList"></div><button data-tact="clear" data-ic="clear">Clear this list</button></div>
+</div>
+<div class="pop" id="popTab" hidden>
+  <h3>Lesson name</h3>
+  <label class="fld"><input type="text" id="tabName" maxlength="60" aria-label="Lesson name"></label>
+  <div class="row"><button class="btn pri" id="tabNameDone">Done</button></div>
+</div>
+<div class="pop menu" id="popCopy" hidden></div>
 
 <div class="panel" id="timer" hidden>
   <header><span>Timer</span><button class="x" data-close aria-label="Close timer">×</button></header>
@@ -418,6 +498,7 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
       <button class="btn" id="soUp">◀ Earlier</button>
       <button class="btn" id="soDown">Later ▶</button>
       <button class="btn" id="soLast">Move to end</button>
+      <button class="btn" id="soCopy" data-pop-anchor>Copy to…</button>
       <button class="btn" id="soDel">Delete</button>
       <button class="btn pri" id="soDone">Done</button>
     </div>
@@ -435,13 +516,13 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
     <button class="btn pri" id="cuDone">Done</button>
   </header>
   <div class="cuOpts">
-    <div><div class="lbl">Side toolbar</div><div class="seg" data-pref="side"><button data-v="left">Left</button><button data-v="right">Right</button><button data-v="bottom">Bottom</button></div></div>
-    <div><div class="lbl">Slide bar</div><div class="seg" data-pref="barTop"><button data-v="false">Bottom</button><button data-v="true">Top</button></div></div>
+    <div><div class="lbl">Toolbar A</div><div class="seg" data-pref="posA"><button data-v="left">Left</button><button data-v="right">Right</button><button data-v="top">Top</button><button data-v="bottom">Bottom</button></div></div>
+    <div><div class="lbl">Toolbar B</div><div class="seg" data-pref="posB"><button data-v="left">Left</button><button data-v="right">Right</button><button data-v="top">Top</button><button data-v="bottom">Bottom</button></div></div>
     <div><div class="lbl">Button size</div><div class="seg" data-pref="size"><button data-v="auto">Auto-fit</button><button data-v="s">Small</button><button data-v="m">Medium</button><button data-v="l">Large</button></div></div>
   </div>
   <div id="cuCols">
-    <section class="cuCol" data-list="side"><h3>Side toolbar</h3><div class="sub">First to last</div><div class="cuWrap"><div class="cuList"></div><div class="cuBar" title="Drag to scroll"><i></i></div></div></section>
-    <section class="cuCol" data-list="bar"><h3 id="cuBarH">Bottom bar</h3><div class="sub">Left to right</div><div class="cuWrap"><div class="cuList"></div><div class="cuBar" title="Drag to scroll"><i></i></div></div></section>
+    <section class="cuCol" data-list="side"><h3>Toolbar A</h3><div class="sub" id="cuASub">On the left, top to bottom</div><div class="cuWrap"><div class="cuList"></div><div class="cuBar" title="Drag to scroll"><i></i></div></div></section>
+    <section class="cuCol" data-list="bar"><h3>Toolbar B</h3><div class="sub" id="cuBSub">At the bottom, left to right</div><div class="cuWrap"><div class="cuList"></div><div class="cuBar" title="Drag to scroll"><i></i></div></div></section>
     <section class="cuCol" data-list="extras"><h3>Extras menu</h3><div class="sub">Opens from the Extras button</div><div class="cuWrap"><div class="cuList"></div><div class="cuBar" title="Drag to scroll"><i></i></div></div></section>
     <section class="cuCol pal" data-list="all"><h3>All buttons</h3><div class="sub">Drag one onto a list to add it. Drag a button back here to remove it.</div><div class="cuWrap"><div class="cuList"></div><div class="cuBar" title="Drag to scroll"><i></i></div></div></section>
   </div>
@@ -589,7 +670,13 @@ const DEF_PENS = [
 const COLORS = ['#141517','#ffffff','#6b7280','#8b5a2b','#e02424','#f97316','#ffe600','#84cc16','#0f9d58','#14b8a6','#38bdf8','#1f5fd6','#7c3aed','#db2777'];
 let presets = LS.get('presets', null);
 if (!Array.isArray(presets) || !presets.length) presets = DEF_PENS.map(p => ({...p}));
-const prefs = Object.assign({side:'left', dash:'solid', end:'none', snap:true, eraser:48, text:40, bold:false, thumbs:true, pi:0, palm:true, magic:'fade', noRepeat:true, size:'auto', camRot:0, camId:'', dual:false, barTop:false}, LS.get('prefs', {}));
+const prefs = Object.assign({dash:'solid', end:'none', snap:true, eraser:48, text:40, bold:false, thumbs:true, pi:0, palm:true, magic:'fade', noRepeat:true, size:'auto', camRot:0, camId:'', dual:false, shapeMode:'draw', polyN:6, polyC:'#1f5fd6', polyW:6, polyFill:'none', polyFC:'same'}, LS.get('prefs', {}));
+// toolbars A and B can each sit on any edge (earlier versions: a side toolbar and a top or bottom bar)
+const EDGES = ['left', 'right', 'top', 'bottom'];
+if (!EDGES.includes(prefs.posA)) prefs.posA = ['left', 'right', 'bottom'].includes(prefs.side) ? prefs.side : 'left';
+if (!EDGES.includes(prefs.posB)) prefs.posB = prefs.barTop ? 'top' : 'bottom';
+delete prefs.side; delete prefs.barTop;
+const isVert = p => p === 'left' || p === 'right';
 const savePrefs = () => LS.set('prefs', prefs), savePresets = () => LS.set('presets', presets);
 let pi = clamp(prefs.pi | 0, 0, presets.length - 1);
 const pen = () => presets[pi];
@@ -627,9 +714,16 @@ const cloneObjs = objs => objs.map(o => o.p ? {...o, p:o.p.slice()} : {...o});
 let saveT = 0;
 function save() { clearTimeout(saveT); saveT = setTimeout(persist, 700); }
 let warnedSave = false;
+/* tabs: each open lesson is a tab; the one on screen lives in doc/hist/fut/dual, the others wait in `tabs` */
+let tabs = [], ti = 0, closedTabs = [];
+const tabNow = () => tabs[ti];
+const recordOf = t => ({title:t.doc.title, cur:t.doc.cur, pages:t.doc.pages, at:Date.now(), dual:t.dual, mode:t.mode});
+const saveIdx = () => idbSet('tabs', {cur:ti, ids:tabs.map(t => t.id), closed:closedTabs}).catch(() => {});
 async function persist() {
   clearTimeout(saveT);
-  try { await idbSet('doc', {title:doc.title, cur:doc.cur, pages:doc.pages, at:Date.now()}); }
+  const t = tabNow(); if (!t) return;
+  stash();
+  try { await idbSet('doc:' + t.id, recordOf(t)); }
   catch (e) { if (!warnedSave) { warnedSave = true; toast('Autosave is not available in this browser. Use File → Save lesson file.'); } }
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) persist(); });
@@ -762,9 +856,19 @@ function drawObj(ctx, o) {
   if (o.t === 'ink') { ctx.strokeStyle = ctx.fillStyle = o.c; ctx.lineWidth = o.w; ctx.lineCap = ctx.lineJoin = 'round'; tracePts(ctx, o.p); }
   else if (o.t === 'line') drawLine(ctx, o);
   else if (o.t === 'ellipse') { ctx.strokeStyle = o.c; ctx.lineWidth = o.w; ctx.beginPath(); ctx.ellipse(o.x + o.rw / 2, o.y + o.rh / 2, o.rw / 2, o.rh / 2, 0, 0, Math.PI * 2); ctx.stroke(); }
-  else if (o.t === 'poly') { ctx.strokeStyle = o.c; ctx.lineWidth = o.w; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(o.p[0], o.p[1]); for (let i = 2; i < o.p.length; i += 2) ctx.lineTo(o.p[i], o.p[i + 1]); ctx.closePath(); ctx.stroke(); }
+  else if (o.t === 'poly') {
+    ctx.beginPath(); ctx.moveTo(o.p[0], o.p[1]); for (let i = 2; i < o.p.length; i += 2) ctx.lineTo(o.p[i], o.p[i + 1]); ctx.closePath();
+    if (o.f) { ctx.save(); ctx.globalAlpha = (o.a ?? 1) * (o.fa ?? 1); ctx.fillStyle = o.f; ctx.fill(); ctx.restore(); }
+    ctx.strokeStyle = o.c; ctx.lineWidth = o.w; ctx.lineJoin = 'round'; ctx.stroke();
+  }
   else if (o.t === 'text') { ctx.fillStyle = o.c; ctx.font = fontOf(o); ctx.textBaseline = 'top'; o.s.split('\n').forEach((ln, i) => ctx.fillText(ln, o.x, o.y + i * o.z * LH + o.z * 0.1)); }
-  else if (o.t === 'img') { const im = getImg(o.src); if (im.complete && im.naturalWidth) ctx.drawImage(im, o.x, o.y, o.w, o.h); }
+  else if (o.t === 'img') {
+    const im = getImg(o.src);
+    if (im.complete && im.naturalWidth) {
+      const c = o.cr, W = im.naturalWidth, H = im.naturalHeight;
+      if (c) ctx.drawImage(im, c[0] * W, c[1] * H, c[2] * W, c[3] * H, o.x, o.y, o.w, o.h); else ctx.drawImage(im, o.x, o.y, o.w, o.h);
+    }
+  }
   ctx.restore();
 }
 const bbCache = new WeakMap();
@@ -800,6 +904,7 @@ function hit(o, x, y, tol) {
   }
   if (o.t === 'line') return segDist(x, y, o.x1, o.y1, o.x2, o.y2) <= o.w / 2 + tol;
   if (o.t === 'poly') {
+    if (o.f && inPoly(x, y, o.p)) return true;
     const P = o.p, n = P.length, lim = o.w / 2 + tol;
     for (let i = 0; i < n; i += 2) if (segDist(x, y, P[i], P[i + 1], P[(i + 2) % n], P[(i + 3) % n]) <= lim) return true;
     return false;
@@ -1078,13 +1183,6 @@ function drawFx(ctx) {
 }
 
 /* ---------- shape recognition ---------- */
-function rdp(P, eps) {
-  if (P.length < 3) return P;
-  const a = P[0], b = P[P.length - 1]; let dmax = 0, idx = 0;
-  for (let i = 1; i < P.length - 1; i++) { const d = segDist(P[i][0], P[i][1], a[0], a[1], b[0], b[1]); if (d > dmax) { dmax = d; idx = i; } }
-  if (dmax <= eps) return [a, b];
-  return rdp(P.slice(0, idx + 1), eps).slice(0, -1).concat(rdp(P.slice(idx), eps));
-}
 function recognize(o) {
   const P = []; for (let i = 0; i < o.p.length; i += 2) P.push([o.p[i], o.p[i + 1]]);
   if (P.length < 4) return null;
@@ -1099,34 +1197,119 @@ function recognize(o) {
     if (dev < 0.07 * gap + 2 / view.s) { const e = snapLine(A[0], A[1], Z[0], Z[1]); return {...base, t:'line', x1:A[0], y1:A[1], x2:e.x, y2:e.y, d:'solid', e:'none'}; }
     return null;
   }
-  // a closed stroke: count its corners
-  let fi = 0, far = 0;
-  P.forEach(([x, y], i) => { const d = Math.hypot(x - A[0], y - A[1]); if (d > far) { far = d; fi = i; } });
-  const eps = 0.07 * diag;
-  let V = rdp(P.slice(0, fi + 1), eps).slice(0, -1).concat(rdp(P.slice(fi).concat([A]), eps).slice(0, -1));
-  const merged = [];
-  for (const v of V) { const l = merged[merged.length - 1]; if (!l || Math.hypot(v[0] - l[0], v[1] - l[1]) > 0.12 * diag) merged.push(v); }
-  if (merged.length > 2 && Math.hypot(merged[0][0] - merged[merged.length - 1][0], merged[0][1] - merged[merged.length - 1][1]) < 0.12 * diag) merged.pop();
-  V = merged.filter((v, i) => {
-    const a = merged[(i - 1 + merged.length) % merged.length], b = merged[(i + 1) % merged.length];
-    const ang = Math.abs(Math.atan2(a[1] - v[1], a[0] - v[0]) - Math.atan2(b[1] - v[1], b[0] - v[0]));
-    return Math.abs(Math.PI - Math.min(ang, 2 * Math.PI - ang)) > 0.35;
-  });
+  // a closed stroke: cut off any overshoot past the starting point
+  { let bi = P.length - 1, bd = Infinity;
+    for (let i = P.length - 1, L = 0; i > 0 && L < 0.2 * len; L += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]), i--) {
+      const d = Math.hypot(P[i][0] - A[0], P[i][1] - A[1]); if (d < bd) { bd = d; bi = i; }
+    }
+    if (bi > P.length * 0.6) P.length = bi + 1; }
+  // then find its corners from how sharply it turns along the way
+  const {cc, V} = outline(P), n = V.length;
   const cx = x0 + bw / 2, cy = y0 + bh / 2, rx = Math.max(bw / 2, 1e-6), ry = Math.max(bh / 2, 1e-6);
   let m = 0, m2 = 0; for (const [x, y] of P) { const r = Math.hypot((x - cx) / rx, (y - cy) / ry); m += r; m2 += r * r; }
   m /= P.length; const sd = Math.sqrt(Math.max(0, m2 / P.length - m * m)) / m;
-  const n = V.length;
-  if (n === 3) return {...base, t:'poly', p:V.flat()};
-  if (n === 4) {
-    const axis = V.every((v, i) => { const u = V[(i + 1) % 4], a = Math.abs(Math.atan2(u[1] - v[1], u[0] - v[0])) % (Math.PI / 2); return Math.min(a, Math.PI / 2 - a) < 0.3; });
-    return {...base, t:'poly', p:axis ? [x0, y0, x1, y0, x1, y1, x0, y1] : V.flat()};
-  }
+  const sharp = cc > CORNER_SHARE;
+  if (n === 3 && sharp) return {...base, t:'poly', p:V.flat()};
+  if (n === 4 && sharp) return recognizeLoose(base, V, x0, y0, x1, y1);
+  if (n >= 5 && n <= 8 && sharp) return {...base, t:'poly', p:tidyPoly(V)};
   if (sd < 0.2) {
     if (Math.abs(bw - bh) < 0.18 * Math.max(bw, bh)) { const r = (bw + bh) / 2; return {...base, t:'ellipse', x:cx - r / 2, y:cy - r / 2, rw:r, rh:r}; }
     return {...base, t:'ellipse', x:x0, y:y0, rw:bw, rh:bh};
   }
-  if (n >= 5 && n <= 6) return {...base, t:'poly', p:V.flat()};
+  if (n === 3 || n === 4) return recognizeLoose(base, V, x0, y0, x1, y1);
   return null;
+}
+function recognizeLoose(base, V, x0, y0, x1, y1) {
+  if (V.length === 4) {
+    const axis = V.every((v, i) => { const u = V[(i + 1) % 4], a = Math.abs(Math.atan2(u[1] - v[1], u[0] - v[0])) % (Math.PI / 2); return Math.min(a, Math.PI / 2 - a) < 0.3; });
+    if (axis) return {...base, t:'poly', p:[x0, y0, x1, y0, x1, y1, x0, y1]};
+  }
+  return {...base, t:'poly', p:V.flat()};
+}
+/* a closed stroke, walked in even steps: where it turns sharply (its corners) and how much of all its turning
+   happens there (cc: the share in the sharpest 30% of the outline; a curve turns evenly, a polygon at its corners) */
+const CORNER_SHARE = 0.66;
+function outline(P) {
+  let per = 0; for (let i = 1; i < P.length; i++) per += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
+  per += Math.hypot(P[0][0] - P[P.length - 1][0], P[0][1] - P[P.length - 1][1]);
+  const M = 160, st = per / M, R = [P[0]], loop = P.concat([P[0]]);
+  let need = st, i = 1, prev = P[0];
+  while (R.length < M && i < loop.length) {
+    const q = loop[i], d = Math.hypot(q[0] - prev[0], q[1] - prev[1]);
+    if (d >= need) { const t = need / d; prev = [prev[0] + (q[0] - prev[0]) * t, prev[1] + (q[1] - prev[1]) * t]; R.push(prev); need = st; }
+    else { need -= d; prev = q; i++; }
+  }
+  const m = R.length, h = 2, at = k => R[((k % m) + m) % m], dir = [];
+  for (let k = 0; k < m; k++) { const a = at(k - h), b = at(k + h); dir.push(Math.atan2(b[1] - a[1], b[0] - a[0])); }
+  const T = dir.map((d, k) => { const t = Math.abs(dir[(k + 1) % m] - d); return Math.min(t, 2 * Math.PI - t); });
+  const sorted = T.slice().sort((a, b) => b - a), all = sorted.reduce((t, x) => t + x, 0) || 1;
+  const cc = sorted.slice(0, Math.round(m * 0.3)).reduce((t, x) => t + x, 0) / all;
+  // corners: runs of sharp turning (small gaps bridged), each turning at least ~17 degrees in all
+  const S = T.map((t, k) => (T[(k - 1 + m) % m] + 2 * t + T[(k + 1) % m]) / 4), thr = Math.max(0.05, 0.25 * Math.max(...S));
+  const hot = S.map(v => v > thr);
+  for (let k = 0; k < m; k++) if (!hot[k] && hot[(k - 1 + m) % m] && hot[(k + 1) % m]) hot[k] = true;
+  let s0 = hot.indexOf(false); if (s0 < 0) return {cc, V:[]};
+  const runs = [];
+  for (let j = 1, cur = null; j <= m; j++) {
+    const k = (s0 + j) % m;
+    if (hot[k]) { if (!cur) runs.push(cur = {a:s0 + j, b:s0 + j, turn:0}); cur.b = s0 + j; cur.turn += T[k]; }
+    else cur = null;
+  }
+  const C = runs.filter(r => r.turn >= 0.3), n = C.length;
+  if (n < 3) return {cc, V:[]};
+  // each corner sits where the straight sides on either side of it meet
+  const fit = (a, b) => {
+    const pts = []; for (let k = a; k <= b; k++) pts.push(at(k));
+    if (pts.length < 2) return null;
+    const mx = pts.reduce((t, q) => t + q[0], 0) / pts.length, my = pts.reduce((t, q) => t + q[1], 0) / pts.length;
+    let sxx = 0, syy = 0, sxy = 0; for (const [x, y] of pts) { sxx += (x - mx) ** 2; syy += (y - my) ** 2; sxy += (x - mx) * (y - my); }
+    const th = 0.5 * Math.atan2(2 * sxy, sxx - syy); return {x:mx, y:my, dx:Math.cos(th), dy:Math.sin(th)};
+  };
+  const sides = C.map((r, j) => {
+    const nx = C[(j + 1) % n], end = nx.a + (j + 1 === n ? m : 0);
+    return fit(r.b + 1 + h, end - 1 - h) || fit(r.b + 1, end - 1);
+  });
+  const V = C.map((r, j) => {
+    const c = at(Math.round((r.a + r.b) / 2)), L1 = sides[(j - 1 + n) % n], L2 = sides[j];
+    if (!L1 || !L2) return c;
+    const den = L1.dx * L2.dy - L1.dy * L2.dx; if (Math.abs(den) < 0.2) return c;
+    const t = ((L2.x - L1.x) * L2.dy - (L2.y - L1.y) * L2.dx) / den, v = [L1.x + L1.dx * t, L1.y + L1.dy * t];
+    return Math.hypot(v[0] - c[0], v[1] - c[1]) < 0.3 * per / n ? v : c;
+  });
+  return {cc, V};
+}
+/* the corners of a regular polygon; phi is the angle of the first corner */
+function regPoly(cx, cy, R, n, phi) {
+  const o = []; for (let k = 0; k < n; k++) { const a = phi + 2 * Math.PI * k / n; o.push(cx + R * Math.cos(a), cy + R * Math.sin(a)); } return o;
+}
+/* a regular polygon (flat side down) fitted into the square dragged from (x0,y0) toward (x1,y1) */
+function polyIn(x0, y0, x1, y1, n) {
+  const u = regPoly(0, 0, 1, n, Math.PI / 2 + Math.PI / n);
+  let ax = Infinity, ay = Infinity, bx = -Infinity, by = -Infinity;
+  for (let i = 0; i < u.length; i += 2) { ax = Math.min(ax, u[i]); bx = Math.max(bx, u[i]); ay = Math.min(ay, u[i + 1]); by = Math.max(by, u[i + 1]); }
+  const uw = bx - ax, uh = by - ay, side = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1e-3), sc = side / Math.max(uw, uh);
+  const sx = x1 >= x0 ? x0 : x0 - side, sy = y1 >= y0 ? y0 : y0 - side;
+  const ox = sx + (side - uw * sc) / 2 - ax * sc, oy = sy + (side - uh * sc) / 2 - ay * sc;
+  return u.map((v, i) => i % 2 ? oy + v * sc : ox + v * sc);
+}
+function polyObj() {
+  const f = prefs.polyFill, o = {t:'poly', id:uid(), c:prefs.polyC, a:1, w:prefs.polyW / view.s, p:[]};
+  if (f === 'light' || f === 'solid') { o.f = prefs.polyFC === 'same' ? prefs.polyC : prefs.polyFC; o.fa = f === 'light' ? 0.3 : 1; }
+  return o;
+}
+/* a roughly even polygon becomes a perfectly regular one, turned to sit flat or point up when it nearly does */
+function tidyPoly(V) {
+  const n = V.length, cx = V.reduce((t, v) => t + v[0], 0) / n, cy = V.reduce((t, v) => t + v[1], 0) / n;
+  const R = V.map(v => Math.hypot(v[0] - cx, v[1] - cy)), Rm = R.reduce((t, r) => t + r, 0) / n;
+  const S = V.map((v, i) => Math.hypot(V[(i + 1) % n][0] - v[0], V[(i + 1) % n][1] - v[1])), Sm = S.reduce((t, r) => t + r, 0) / n;
+  const cv = (a, m) => Math.sqrt(a.reduce((t, x) => t + (x - m) ** 2, 0) / a.length) / m;
+  if (cv(R, Rm) > 0.15 || cv(S, Sm) > 0.25) return V.flat();
+  const st = 2 * Math.PI / n, ang = V.map(v => Math.atan2(v[1] - cy, v[0] - cx)).sort((a, b) => a - b);
+  let sx = 0, sy = 0; ang.forEach((a, k) => { const r = (a - k * st) * n; sx += Math.cos(r); sy += Math.sin(r); });
+  let phi = Math.atan2(sy, sx) / n;
+  const near = target => { let d = ((phi - target) % st + st * 1.5) % st - st / 2; return Math.abs(d) < 0.16 ? phi - d : null; };
+  phi = near(Math.PI / 2 + Math.PI / n) ?? near(-Math.PI / 2) ?? phi;
+  return regPoly(cx, cy, Rm, n, phi);
 }
 
 /* scroll bars (drawn by the app: Android hides native ones on touch screens) */
@@ -1392,7 +1575,7 @@ function soOrder() {
     el.classList.toggle('sel', soSel.has(p.id)); el.classList.toggle('cur', i === doc.cur);
   });
   const n = soSel.size, idx = doc.pages.map((p, i) => soSel.has(p.id) ? i : -1).filter(i => i >= 0);
-  for (const b of ['#soFirst', '#soUp', '#soDown', '#soLast', '#soDel']) $(b).disabled = !n;
+  for (const b of ['#soFirst', '#soUp', '#soDown', '#soLast', '#soDel', '#soCopy']) $(b).disabled = !n;
   if (n) { $('#soUp').disabled = $('#soFirst').disabled = idx[0] === 0 && idx[n - 1] === n - 1; $('#soDown').disabled = $('#soLast').disabled = idx[0] === doc.pages.length - n && idx[n - 1] === doc.pages.length - 1; }
   $('#soUndo').disabled = !hist.length;
   $('#soMsg').textContent = n ? `${n} slide${n > 1 ? 's' : ''} selected` : 'Drag a slide to move it, or tap slides to select them.';
@@ -1510,7 +1693,7 @@ function setTool(t) {
 function markTools() { for (const b of $$('.tool')) b.classList.toggle('on', b.dataset.tool === tool); }
 function renderSwatches() {
   const html = presets.map((p, i) =>
-    `<button class="sw${i === pi ? ' cur' : ''}${i === pi && tool === 'pen' ? ' on' : ''}" data-i="${i}" data-pop-anchor title="${esc(p.n)}" aria-label="${esc(p.n)}"><i style="background:${esc(p.c)};opacity:${p.a};width:${Math.round(clamp(12 + p.w * 0.7, 12, 30))}px;height:${Math.round(clamp(12 + p.w * 0.7, 12, 30))}px"></i></button>`
+    `<button class="sw${i === pi ? ' cur' : ''}${i === pi && tool === 'pen' ? ' on' : ''}" data-i="${i}" data-pop-anchor title="${esc(p.n)}" aria-label="${esc(p.n)}"><i style="background:${esc(p.c)};opacity:${p.a};--d:${Math.round(clamp(12 + p.w * 0.7, 12, 30))}px"></i></button>`
   ).join('') + '<button class="sw add" data-pop-anchor title="Add a new pen" aria-label="Add a new pen">+</button>';
   $$('.sws').forEach((el, k) => { el.innerHTML = html; if (!k) el.querySelector('.add').id = 'bAddPen'; });
   if (uiReady) fitUI();
@@ -1549,25 +1732,71 @@ document.addEventListener('click', e => {
   pi = i; prefs.pi = pi; savePrefs(); setTool('pen');
 });
 
+/* ---------- Shape options: draw-a-shape, or a regular polygon with its sides, border and fill ---------- */
+const polySvg = (n, sz) => { const q = polyIn(2, 2, sz - 2, sz - 2, n); return `<svg viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><polygon points="${q.map(v => v.toFixed(1)).join(' ')}"/></svg>`; };
+function colorChips(id, same) {
+  return (same ? '<button class="cl same" data-c="same">Same as border</button>' : '') +
+    COLORS.map(c => `<button class="cl" data-c="${c}" style="background:${c}" aria-label="Color ${c}"></button>`).join('') +
+    `<label class="cl custom" title="Any color"><input type="color" id="${id}" aria-label="Pick any color"></label>`;
+}
+$('#polySides').innerHTML = Array.from({length:10}, (_, i) => i + 3).map(n => `<button data-n="${n}" aria-label="${n} sides">${polySvg(n, 30)}<span>${n}</span></button>`).join('');
+$('#polyCols').innerHTML = colorChips('polyCustom');
+$('#polyFCols').innerHTML = colorChips('polyFCustom', true);
+function updShapePop() {
+  const poly = prefs.shapeMode === 'poly';
+  $('#shDraw').hidden = poly; $('#shPoly').hidden = !poly;
+  for (const b of $$('#polySides [data-n]')) b.classList.toggle('on', +b.dataset.n === prefs.polyN);
+  const mark = (box, v, inp) => {
+    let hit = false;
+    for (const b of $$(box + ' [data-c]')) { const on = b.dataset.c.toLowerCase() === String(v).toLowerCase(); b.classList.toggle('on', on); hit ||= on; }
+    $(box + ' .custom').classList.toggle('on', !hit);
+    if (document.activeElement !== $(inp)) $(inp).value = v === 'same' ? prefs.polyC : v;
+  };
+  mark('#polyCols', prefs.polyC, '#polyCustom'); mark('#polyFCols', prefs.polyFC, '#polyFCustom');
+  $('#polyFillWrap').hidden = prefs.polyFill === 'none';
+  const f = prefs.polyFill !== 'none' ? (prefs.polyFC === 'same' ? prefs.polyC : prefs.polyFC) : 'none';
+  $('#polyPrev').innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true" style="stroke:${esc(prefs.polyC)};stroke-width:${prefs.polyW / 2};fill:${esc(f)};fill-opacity:${prefs.polyFill === 'light' ? 0.3 : 1}"><polygon points="${polyIn(6, 6, 58, 58, prefs.polyN).map(v => v.toFixed(1)).join(' ')}"/></svg>`;
+  keepOnScreen($('#popShape'));
+  for (const b of C('tool')) if (b.dataset.tool === 'shape') b.title = poly ? `Regular polygon: ${prefs.polyN} sides (tap again for options)` : ITEMS.shape.t;
+}
+$('#popShape').addEventListener('click', e => {
+  const n = e.target.closest('[data-n]'), c = e.target.closest('[data-c]');
+  if (n) { prefs.polyN = +n.dataset.n; prefs.shapeMode = 'poly'; }
+  else if (c && c.closest('#polyCols')) prefs.polyC = c.dataset.c;
+  else if (c && c.closest('#polyFCols')) { prefs.polyFC = c.dataset.c; if (prefs.polyFill === 'none') prefs.polyFill = 'light'; }
+  else return;
+  savePrefs(); refreshSegs(); updShapePop();
+});
+$('#popShape').addEventListener('input', e => {
+  if (e.target.id === 'polyCustom') prefs.polyC = e.target.value;
+  else if (e.target.id === 'polyFCustom') { prefs.polyFC = e.target.value; if (prefs.polyFill === 'none') { prefs.polyFill = 'light'; refreshSegs(); } }
+  else return;
+  savePrefs(); updShapePop();
+});
+
 /* ---------- popovers ---------- */
-let openPopEl = null;
+let openPopEl = null, popShut = -1;
 function openPop(el, anchor) {
   closePops(); el.hidden = false; refreshSegs();
-  if (!anchor || !anchor.isConnected || !anchor.getClientRects().length) anchor = $('#tools');
-  const a = anchor.getBoundingClientRect(), r = el.getBoundingClientRect(), inBar = anchor.closest('#bar');
+  if (!anchor || !anchor.isConnected || !anchor.getClientRects().length) anchor = firstBar();
+  const a = anchor.getBoundingClientRect(), r = el.getBoundingClientRect(), bar = anchor.closest('.tbar'), pos = bar ? bar.dataset.pos : 'left';
   let x, y;
-  // popovers open beside the side toolbar, or above (or below) a horizontal bar
-  if (inBar || (prefs.side === 'bottom' && anchor.closest('#tools'))) {
-    x = a.left + a.width / 2 - r.width / 2;
-    y = inBar && prefs.barTop ? a.bottom + 10 : a.top - r.height - 10;
-  } else { const t = $('#tools').getBoundingClientRect(); x = prefs.side === 'right' ? t.left - r.width - 10 : t.right + 10; y = a.top; }
+  // popovers open beside a toolbar on the left or right, above or below one on the bottom or top; below tabs and sorter buttons
+  if (anchor.closest('#tabs, #sorter')) { x = anchor.closest('#tabs') ? a.left : a.right - r.width; y = a.bottom + 8; }
+  else if (!isVert(pos)) { x = a.left + a.width / 2 - r.width / 2; y = pos === 'top' ? a.bottom + 10 : a.top - r.height - 10; }
+  else { const t = (bar || anchor).getBoundingClientRect(); x = pos === 'right' ? t.left - r.width - 10 : t.right + 10; y = a.top; }
   el.style.left = clamp(x, 8, innerWidth - r.width - 8) + 'px';
   el.style.top = clamp(y, 8, innerHeight - r.height - 8) + 'px';
   openPopEl = el;
 }
+function keepOnScreen(el) {
+  if (el.hidden) return; const r = el.getBoundingClientRect();
+  if (r.bottom > innerHeight - 8) el.style.top = Math.max(8, innerHeight - r.height - 8) + 'px';
+}
+const firstBar = () => [$('#tools'), $('#bar')].find(b => b.getClientRects().length) || $('#stage');
 function closePops() { if (openPopEl) { openPopEl.hidden = true; openPopEl = null; } }
 document.addEventListener('pointerdown', e => {
-  if (openPopEl && !openPopEl.contains(e.target) && !e.target.closest('[data-pop-anchor]')) closePops();
+  if (openPopEl && !openPopEl.contains(e.target) && !e.target.closest('[data-pop-anchor]')) { closePops(); popShut = e.timeStamp; }
 }, true);
 function refreshSegs() {
   for (const s of $$('.seg[data-pref]')) for (const b of s.children) b.classList.toggle('on', String(prefs[s.dataset.pref]) === b.dataset.v);
@@ -1577,8 +1806,9 @@ for (const s of $$('.seg[data-pref]')) s.addEventListener('click', e => {
   const v = b.dataset.v, k = s.dataset.pref;
   prefs[k] = v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v;
   savePrefs(); refreshSegs();
-  if (k === 'side' || k === 'barTop') { syncLayoutPrefs(); applySide(); closePops(); if (!cuEl.hidden) renderCustom(); }
+  if (k === 'posA' || k === 'posB') { syncLayoutPrefs(); renderBars(); closePops(); if (!cuEl.hidden) renderCustom(); }
   if (k === 'size') fitUI();
+  if (k === 'shapeMode' || k === 'polyFill') updShapePop();
   if (k === 'noRepeat') pickRound = null;
   if (editing && (k === 'text' || k === 'bold')) {
     if (k === 'text') editing.z = prefs.text / view.s; else editing.b = prefs.bold;
@@ -1662,7 +1892,7 @@ cvLive.addEventListener('pointerdown', e => {
   if (gest && now - gest.t > 4000) gest = null;
   if (gest) return;
   const pt = pos(e);
-  const s = {id:e.pointerId, touch:e.pointerType === 'touch', t0:now, x0:e.clientX, y0:e.clientY, moved:0, pt, last:pt};
+  const s = {id:e.pointerId, touch:e.pointerType === 'touch', t0:now, x0:e.clientX, y0:e.clientY, moved:0, pt, last:pt, shut:popShut === e.timeStamp};
   if (s.touch) {
     const others = [...ptrs.values()].filter(o => o.touch);
     if (others.length === 1 && now - others[0].t0 < 350 && others[0].moved < 40) {
@@ -1681,7 +1911,9 @@ cvLive.addEventListener('pointerdown', e => {
   if (s.touch && prefs.palm && Math.max(e.width, e.height) >= PALM) { startErase(s, p, pt, e.width); ptrs.set(e.pointerId, s); reqLive(); return; }
   switch (tool) {
     case 'pen': s.mode = 'pen'; s.obj = {t:'ink', id:uid(), c:pen().c, a:pen().a, w:pen().w / view.s, p:[pt.x, pt.y]}; break;
-    case 'shape': s.mode = 'pen'; s.shape = true; s.obj = {t:'ink', id:uid(), c:pen().c, a:pen().a, w:Math.max(pen().w, 2) / view.s, p:[pt.x, pt.y]}; break;
+    case 'shape':
+      if (prefs.shapeMode === 'poly') { s.mode = 'rpoly'; s.obj = polyObj(); s.obj.p = polyIn(pt.x, pt.y, pt.x, pt.y, prefs.polyN); break; }
+      s.mode = 'pen'; s.shape = true; s.obj = {t:'ink', id:uid(), c:pen().c, a:pen().a, w:Math.max(pen().w, 2) / view.s, p:[pt.x, pt.y]}; break;
     case 'magic': {
       const laser = prefs.magic === 'laser';
       s.mode = 'fx'; s.fx = {kind:laser ? 'laser' : 'fade', c:laser ? '#ff2a2a' : pen().c, w:(laser ? 8 : Math.max(pen().w, 4)) / view.s, p:[pt.x, pt.y], ts:[now]};
@@ -1716,6 +1948,8 @@ cvLive.addEventListener('pointermove', e => {
     const f = s.fx, t = performance.now();
     for (const ce of evs) { const q = pos(ce); if (Math.hypot(q.x - f.p[f.p.length - 2], q.y - f.p[f.p.length - 1]) >= 0.75 / view.s) { f.p.push(q.x, q.y); f.ts.push(t); } }
     reqLive();
+  } else if (s.mode === 'rpoly') {
+    const q = pos(e); s.obj.p = polyIn(s.pt.x, s.pt.y, q.x, q.y, prefs.polyN); reqLive();
   } else if (s.mode === 'line') {
     const q = pos(e), r = snapLine(s.obj.x1, s.obj.y1, q.x, q.y); s.obj.x2 = r.x; s.obj.y2 = r.y; reqLive();
   } else if (s.mode === 'erase') {
@@ -1817,6 +2051,12 @@ function finish(e, cancel) {
     editPage(q => q.objs.push(r || o));
   }
   else if (s.mode === 'fx') { s.fx.up = performance.now(); }
+  else if (s.mode === 'rpoly') {
+    const o = s.obj;
+    if (s.moved < 12 && s.shut) { reqLive(); return; } // that tap only closed the Shape options
+    if (s.moved < 12) { const d = Math.min(p.w, p.h) * 0.28; o.p = polyIn(s.pt.x - d / 2, s.pt.y - d / 2, s.pt.x + d / 2, s.pt.y + d / 2, prefs.polyN); }
+    editPage(q => q.objs.push(o));
+  }
   else if (s.mode === 'line') { const o = s.obj; if (Math.hypot(o.x2 - o.x1, o.y2 - o.y1) > 6 / view.s) editPage(q => q.objs.push(o)); }
   else if (s.mode === 'text') { if (s.moved < 20) startText(s.pt.x, s.pt.y, topHit(p, s.pt, 8 / view.s, o => o.t === 'text')); }
   else if (s.mode === 'snip') { const r = normRect(s.rect); if (r.w > 10 / view.s && r.h > 10 / view.s) doSnip(r); }
@@ -1875,6 +2115,7 @@ function updateSel() {
   Object.assign(selbox.style, {left:view.ox + b.x * k - pad + 'px', top:view.oy + b.y * k - pad + 'px', width:b.w * k + pad * 2 + 'px', height:b.h * k + pad * 2 + 'px'});
   selbox.classList.toggle('low', view.oy + b.y * k < 70);
   $('#sEdit').hidden = !(so.length === 1 && so[0].t === 'text');
+  $('#sCrop').hidden = !(so.length === 1 && so[0].t === 'img');
   $('#sClone').textContent = so.every(o => o.cl) ? 'Cloner: on' : 'Infinite cloner';
   $('#sClone').classList.toggle('on', so.every(o => o.cl));
   selbox.hidden = false;
@@ -1959,6 +2200,71 @@ $('#sClone').addEventListener('click', () => {
   sel = ids; updateSel();
   toast(on ? 'Infinite cloner on: drag it to pull off copies' : 'Infinite cloner off');
 });
+
+/* ---------- crop a picture: full screen, handles on the edges and corners; the whole picture is kept,
+   so cropping again can bring hidden parts back ---------- */
+const cropEl = $('#cropper'), cropBox = $('#cropBox'), cropImg = $('#cropImg');
+let crop = null;
+function openCrop() {
+  const o = selObjs()[0]; if (!o || o.t !== 'img') return;
+  const c = o.cr || [0, 0, 1, 1];
+  crop = {id:o.id, pid:curPage().id, r:c.slice(), orig:c.slice()};
+  cropImg.src = o.src; cropBox.style.backgroundImage = `url("${o.src}")`;
+  cropEl.hidden = false; closePops();
+  loadImg(o.src).then(() => requestAnimationFrame(cropLayout));
+}
+function cropLayout() {
+  if (!crop) return;
+  const im = getImg(cropImg.src), area = $('#cropArea').getBoundingClientRect(), pad = 36;
+  const W = im.naturalWidth || 4, H = im.naturalHeight || 3, k = Math.min((area.width - pad * 2) / W, (area.height - pad * 2) / H);
+  const w = W * k, h = H * k, x = area.left + (area.width - w) / 2, y = area.top + (area.height - h) / 2;
+  crop.d = {x, y, w, h};
+  Object.assign(cropImg.style, {left:x + 'px', top:y + 'px', width:w + 'px', height:h + 'px'});
+  const [cx, cy, cw, ch] = crop.r;
+  Object.assign(cropBox.style, {left:x + cx * w + 'px', top:y + cy * h + 'px', width:cw * w + 'px', height:ch * h + 'px',
+    backgroundSize:`${w}px ${h}px`, backgroundPosition:`${-cx * w}px ${-cy * h}px`});
+  $('#cropReset').disabled = crop.r.every((v, i) => Math.abs(v - [0, 0, 1, 1][i]) < 1e-4);
+}
+addEventListener('resize', () => { if (crop) cropLayout(); });
+let cropDrag = null;
+cropEl.addEventListener('pointerdown', e => {
+  const hd = e.target.closest('[data-h]'); if (!crop || !crop.d || !hd) return;
+  e.preventDefault(); cropEl.setPointerCapture(e.pointerId);
+  cropDrag = {id:e.pointerId, h:hd.dataset.h, x:e.clientX, y:e.clientY, r:crop.r.slice()};
+});
+cropEl.addEventListener('pointermove', e => {
+  if (!cropDrag || e.pointerId !== cropDrag.id) return;
+  const d = crop.d, dx = (e.clientX - cropDrag.x) / d.w, dy = (e.clientY - cropDrag.y) / d.h, h = cropDrag.h;
+  let [x0, y0, w0, h0] = cropDrag.r, x1 = x0 + w0, y1 = y0 + h0;
+  const mw = Math.min(w0, 40 / d.w), mh = Math.min(h0, 40 / d.h);
+  if (h === 'move') { const nx = clamp(x0 + dx, 0, 1 - w0), ny = clamp(y0 + dy, 0, 1 - h0); x1 += nx - x0; y1 += ny - y0; x0 = nx; y0 = ny; }
+  else {
+    if (h.includes('w')) x0 = clamp(x0 + dx, 0, x1 - mw);
+    if (h.includes('e')) x1 = clamp(x1 + dx, x0 + mw, 1);
+    if (h.includes('n')) y0 = clamp(y0 + dy, 0, y1 - mh);
+    if (h.includes('s')) y1 = clamp(y1 + dy, y0 + mh, 1);
+  }
+  crop.r = [x0, y0, x1 - x0, y1 - y0]; cropLayout();
+});
+for (const ev of ['pointerup', 'pointercancel']) cropEl.addEventListener(ev, e => { if (cropDrag && e.pointerId === cropDrag.id) cropDrag = null; });
+function closeCrop(apply) {
+  if (!crop) return;
+  const c = crop; crop = null; cropDrag = null; cropEl.hidden = true;
+  if (!apply || curPage().id !== c.pid) return;
+  const o = curPage().objs.find(q => q.id === c.id); if (!o) return;
+  const [ox, oy, ow, oh] = c.orig, FW = o.w / ow, FH = o.h / oh, FX = o.x - ox * FW, FY = o.y - oy * FH, r = c.r;
+  if (r.every((v, i) => Math.abs(v - c.orig[i]) < 1e-4)) return;
+  const n = {...o, x:FX + r[0] * FW, y:FY + r[1] * FH, w:r[2] * FW, h:r[3] * FH, cr:r};
+  if (r.every((v, i) => Math.abs(v - [0, 0, 1, 1][i]) < 1e-4)) delete n.cr;
+  editPage(p => { p.objs = p.objs.map(q => q.id === o.id ? n : q); });
+  sel = [o.id]; updateSel();
+}
+$('#sCrop').addEventListener('click', openCrop);
+$('#cropDone').addEventListener('click', () => closeCrop(true));
+$('#cropCancel').addEventListener('click', () => closeCrop(false));
+$('#cropReset').addEventListener('click', () => { if (crop) { crop.r = [0, 0, 1, 1]; cropLayout(); } });
+addEventListener('keydown', e => { if (crop && e.key === 'Escape') closeCrop(false); else if (crop && e.key === 'Enter') closeCrop(true); });
+
 $('#sEdit').addEventListener('click', () => { const o = selObjs()[0]; clearSel(); if (o) startText(0, 0, o); });
 
 /* ---------- text ---------- */
@@ -2438,20 +2744,150 @@ function unb64(s) { const b = atob(s), u = new Uint8Array(b.length); for (let i 
 
 async function gcPdfs() {
   try {
-    const used = new Set(doc.pages.filter(p => p.bg.kind === 'pdf').map(p => p.bg.src));
+    const used = new Set(closedTabs.flatMap(c => c.pdfs || []));
+    for (const t of tabs) for (const p of (t === tabNow() ? doc : t.doc).pages) if (p.bg.kind === 'pdf') used.add(p.bg.src);
     for (const k of await idbKeys()) if (String(k).startsWith('pdf:') && !used.has(String(k).slice(4))) await idbDel(k);
     for (const id of [...pdfBytes.keys()]) if (!used.has(id)) { pdfBytes.delete(id); pdfDocs.delete(id); }
   } catch {}
 }
-function replaceDoc(d) {
-  commitText(); clearSel(); doc = d; resetHist(); snipRun = {pid:null, n:0};
-  bgCache.clear(); thumbBg.clear(); region = null; renderThumbList(); show(); persist(); gcPdfs();
+/* a new, imported or opened lesson goes into its own tab (or replaces an empty one) */
+function replaceDoc(d, always) {
+  commitText(); clearSel(); closePops();
+  const t = newTabObj(d);
+  putTab(t, always);
+  persist(); saveIdx(); gcPdfs();
 }
+function newTabObj(d) { return {id:uid(), doc:d, hist:[], fut:[], dual:{on:false, a:null, b:null, pin:false}, mode:'page'}; }
+function tabFromRecord(id, r) {
+  const dl = r.dual || {};
+  return {id, doc:{title:r.title || 'Untitled lesson', pages:r.pages, cur:clamp(r.cur | 0, 0, r.pages.length - 1)}, hist:[], fut:[],
+    dual:{on:!!dl.on, pin:!!dl.pin, a:dl.a || null, b:dl.b || null}, mode:r.mode === 'width' ? 'width' : 'page'};
+}
+const docEmpty = d => d.pages.length === 1 && !d.pages[0].objs.length && d.pages[0].bg.kind !== 'pdf';
+function stash() {
+  const t = tabNow(); if (!t) return;
+  Object.assign(t, {doc, hist:hist.slice(), fut:fut.slice(), dual:{on:dual.on, pin:dual.pin, a:dual.a, b:dual.b}, mode:view.mode === 'width' ? 'width' : 'page'});
+}
+function unstash(t) {
+  doc = t.doc; hist.length = 0; hist.push(...t.hist); fut.length = 0; fut.push(...t.fut);
+  Object.assign(dual, t.dual); $('#app').classList.toggle('dual', dual.on);
+  view.mode = dual.on ? 'page' : t.mode; view.z = 1;
+  snipRun = {pid:null, n:0}; region = null; shownId = null; fx = [];
+  updUndo(); refreshToggles(); renderThumbList(); show(); renderTabs();
+}
+/* show tab t after the current one; an empty, untouched current tab is replaced instead of kept */
+function putTab(t, always) {
+  if (tabs.length) {
+    persist(); stash();
+    if (!always && docEmpty(doc)) { idbDel('doc:' + tabNow().id).catch(() => {}); tabs[ti] = t; }
+    else { tabs.splice(ti + 1, 0, t); ti++; }
+  } else { tabs.push(t); ti = 0; }
+  unstash(t);
+}
+function switchTab(i) {
+  if (i === ti || !tabs[i]) return;
+  commitText(); clearSel(); closePops();
+  persist(); ti = i; unstash(tabs[ti]); saveIdx();
+}
+function closeTab(i) {
+  const t = tabs[i]; if (!t) return;
+  if (i === ti) { commitText(); clearSel(); closePops(); stash(); }
+  const d = t.doc, empty = docEmpty(d);
+  if (empty) idbDel('doc:' + t.id).catch(() => {});
+  else {
+    idbSet('doc:' + t.id, recordOf(t)).catch(() => {});
+    closedTabs.unshift({id:t.id, title:d.title, n:d.pages.length, at:Date.now(), pdfs:[...new Set(d.pages.filter(p => p.bg.kind === 'pdf').map(p => p.bg.src))]});
+    while (closedTabs.length > 10) { const o = closedTabs.pop(); idbDel('doc:' + o.id).catch(() => {}); }
+  }
+  const wasCur = i === ti;
+  tabs.splice(i, 1);
+  if (!tabs.length) tabs.push(newTabObj(newDoc()));
+  if (i < ti) ti--;
+  ti = clamp(ti, 0, tabs.length - 1);
+  if (wasCur) unstash(tabs[ti]); else renderTabs();
+  persist(); saveIdx(); gcPdfs();
+  if (!empty) toast(`Closed "${d.title}"`, {l:'Reopen', fn:() => reopenClosed(t.id)});
+}
+async function reopenClosed(id) {
+  const k = closedTabs.findIndex(c => c.id === id); if (k < 0) return;
+  let r = null; try { r = await idbGet('doc:' + id); } catch {}
+  closedTabs.splice(k, 1);
+  if (!r || !Array.isArray(r.pages) || !r.pages.length) { saveIdx(); toast('That lesson could not be reopened.'); return; }
+  commitText(); clearSel(); closePops();
+  putTab(tabFromRecord(id, r)); persist(); saveIdx();
+}
+function renderTabs() {
+  const el = $('#tabs'); el.classList.toggle('one', tabs.length < 2);
+  $('#tabList').innerHTML = tabs.map((t, i) => {
+    const title = esc((i === ti ? doc : t.doc).title);
+    return `<div class="tab${i === ti ? ' on' : ''}"><button class="tname" data-pop-anchor data-i="${i}" title="${i === ti ? 'Tap to rename' : 'Switch to ' + title}">${title}</button><button class="tx" data-x="${i}" aria-label="Close ${title}" title="Close this lesson (you can reopen it from +)">×</button></div>`;
+  }).join('');
+  const on = $('#tabList .tab.on'); if (on) on.scrollIntoView({block:'nearest', inline:'nearest'});
+}
+$('#tabList').addEventListener('click', e => {
+  const x = e.target.closest('[data-x]'); if (x) { closeTab(+x.dataset.x); return; }
+  const b = e.target.closest('[data-i]'); if (!b) return;
+  const i = +b.dataset.i;
+  if (i !== ti) { switchTab(i); return; }
+  // tapping the current tab renames the lesson
+  $('#tabName').value = doc.title; togglePop('#popTab', b);
+  if (openPopEl === $('#popTab')) { $('#tabName').focus(); $('#tabName').select(); }
+});
+$('#tabName').addEventListener('input', e => { doc.title = e.target.value.trim().slice(0, 60) || 'Untitled lesson'; renderTabs(); save(); });
+$('#tabName').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); closePops(); } });
+$('#tabNameDone').addEventListener('click', closePops);
+const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' days ago'; };
+$('#tabAdd').addEventListener('click', e => {
+  $('#closedWrap').hidden = !closedTabs.length;
+  $('#closedList').innerHTML = closedTabs.map(c => `<button data-cid="${esc(c.id)}">${svg('open')}<span><b>${esc(c.title)}</b><small>${c.n} slide${c.n === 1 ? '' : 's'} · closed ${ago(c.at)}</small></span></button>`).join('');
+  togglePop('#popTabs', e.currentTarget);
+});
+let pdfNewTab = false;
+$('#popTabs').addEventListener('click', async e => {
+  const c = e.target.closest('[data-cid]');
+  if (c) { closePops(); reopenClosed(c.dataset.cid); return; }
+  const a = e.target.closest('[data-tact]')?.dataset.tact; if (!a) return;
+  closePops();
+  if (a === 'new') replaceDoc(newDoc(), true);
+  else if (a === 'pdf') { pdfNewTab = true; $('#fPdf').click(); }
+  else if (a === 'open') $('#fLesson').click();
+  else if (a === 'clear') {
+    if (!await ask('Clear the recently closed list?', 'Those lessons are removed from this board. Lessons you saved as files are not affected.', [{l:'Cancel'}, {l:'Clear list', v:1, cls:'warn'}])) return;
+    for (const o of closedTabs) idbDel('doc:' + o.id).catch(() => {});
+    closedTabs = []; saveIdx(); gcPdfs();
+  }
+});
+
+/* copy slides from the sorter into another tab (added at its end; Undo in that tab removes them) */
+$('#soCopy').addEventListener('click', e => {
+  if (!soSel.size) return;
+  $('#popCopy').innerHTML = '<div class="lbl">Copy the selected slides to the end of:</div>'
+    + tabs.map((t, i) => i === ti ? '' : `<button data-ct="${i}">${svg('slides')}<span>${esc(t.doc.title)}</span></button>`).join('')
+    + `<button data-ct="new">${svg('add')}<span>A new tab</span></button>`;
+  togglePop('#popCopy', e.currentTarget);
+});
+$('#popCopy').addEventListener('click', e => {
+  const b = e.target.closest('[data-ct]'); if (!b) return;
+  closePops();
+  const pages = doc.pages.filter(p => soSel.has(p.id)).map(p => ({...p, id:uid(), objs:cloneObjs(p.objs)}));
+  if (!pages.length) return;
+  let t;
+  if (b.dataset.ct === 'new') {
+    stash(); t = newTabObj({title:doc.title + ' (copied slides)', pages, cur:0}); tabs.splice(ti + 1, 0, t);
+  } else {
+    t = tabs[+b.dataset.ct]; if (!t) return;
+    const before = t.doc.pages.slice();
+    t.doc.pages = before.concat(pages);
+    t.hist.push({k:'p', before, after:t.doc.pages.slice(), curB:t.doc.cur, curA:t.doc.cur}); t.fut = [];
+  }
+  idbSet('doc:' + t.id, recordOf(t)).catch(() => {}); saveIdx(); renderTabs();
+  toast(`Copied ${pages.length} slide${pages.length > 1 ? 's' : ''} to "${t.doc.title}"`, {l:'Go to it', fn:() => { closeSorter(); switchTab(tabs.indexOf(t)); }});
+});
 
 $('#popFile').addEventListener('click', async e => {
   const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return;
   closePops(); commitText();
-  if (act === 'import') $('#fPdf').click();
+  if (act === 'import') { pdfNewTab = false; $('#fPdf').click(); }
   else if (act === 'open') $('#fLesson').click();
   else if (act === 'save') saveLesson();
   else if (act === 'touchtest') showPanel('ttest', true);
@@ -2459,34 +2895,52 @@ $('#popFile').addEventListener('click', async e => {
   else if (act === 'install' && installEvt) { installEvt.prompt(); installEvt = null; $('#bInstall').hidden = true; }
   else if (act === 'export') exportPdf();
   else if (act === 'new') {
-    if (isEmptyDoc() || await ask('Start a new lesson?', 'The current slides will be closed. Save a lesson file first if you want to keep them.', [{l:'Cancel'}, {l:'New lesson', v:1, cls:'warn'}])) replaceDoc(newDoc());
+    replaceDoc(newDoc(), true);
   } else if (act === 'full') toggleFull();
 });
 async function toggleFull() {
   try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
   catch { toast('Full screen is not available here.'); }
 }
-function applySide() {
-  const app = $('#app'); app.classList.toggle('right', prefs.side === 'right'); app.classList.toggle('bottom', prefs.side === 'bottom');
-  app.classList.toggle('bartop', !!prefs.barTop); fitUI();
+/* place toolbars A and B on their edges (A nearest the screen edge when both share one) and the slide list beside them */
+function placeBars() {
+  const app = $('#app'), A = $('#tools'), B = $('#bar'), T = $('#thumbs'), M = $('#main'), E = {left:[], right:[], top:[], bottom:[]};
+  for (const [el, p] of [[A, prefs.posA], [B, prefs.posB]]) {
+    el.dataset.pos = p; el.classList.toggle('vt', isVert(p)); el.classList.toggle('hz', !isVert(p)); el.classList.remove('c1', 'compact');
+    if (p === 'left' || p === 'top') E[p].push(el); else E[p].unshift(el);
+  }
+  const tl = E.right.length > 0 && !E.left.length;   // the slide list moves left when only the right edge has a toolbar
+  let c = 1; const col = el => { el.style.gridColumn = String(c++); };
+  E.left.forEach(col); if (tl) col(T); const mc = c; col(M); if (!tl) col(T); E.right.forEach(col);
+  let r = 1; const row = el => { el.style.gridRow = String(r++); };
+  E.top.forEach(row); const mr = r; row(M); E.bottom.forEach(row);
+  for (const el of [...E.top, ...E.bottom]) el.style.gridColumn = String(mc);
+  for (const el of [...E.left, ...E.right, T]) el.style.gridRow = '1 / -1';
+  M.style.gridRow = String(mr);
+  app.style.gridTemplateColumns = Array.from({length:c - 1}, (_, i) => i + 1 === mc ? 'minmax(0,1fr)' : 'auto').join(' ');
+  app.style.gridTemplateRows = Array.from({length:r - 1}, (_, i) => i + 1 === mr ? 'minmax(0,1fr)' : 'auto').join(' ');
+  T.dataset.side = tl ? 'left' : 'right';
 }
-function switchSide() { prefs.side = prefs.side === 'left' ? 'right' : 'left'; savePrefs(); syncLayoutPrefs(); applySide(); refreshSegs(); }
+/* Switch side moves the toolbar it sits on to the opposite edge (from the Extras menu: toolbar A) */
+const OPP = {left:'right', right:'left', top:'bottom', bottom:'top'};
+function switchSide(el) {
+  const k = el && el.closest('#bar') ? 'posB' : 'posA';
+  prefs[k] = OPP[prefs[k]]; savePrefs(); syncLayoutPrefs(); renderBars(); refreshSegs();
+}
 
 /* button size: a fixed size, or auto-fit shrinks the toolbar until nothing needs scrolling */
 function fitUI() {
-  const app = $('#app'), t = $('#tools'), bar = $('#bar');
+  const app = $('#app'), bars = [$('#tools'), $('#bar')].filter(b => b.getClientRects().length);
   const fixed = {s:0.8, m:1, l:1.25}[prefs.size];
   let k = fixed || 1.2;
   const set = () => app.style.setProperty('--k', k), step = () => { k = Math.round((k - 0.05) * 100) / 100; set(); };
-  const horiz = prefs.side === 'bottom';
-  const toolsOver = () => horiz ? t.scrollWidth > t.clientWidth + 1 : t.scrollHeight > t.clientHeight + 1;
-  const barOver = () => bar.scrollWidth > bar.clientWidth + 1;
-  // drop bar labels only as needed: most labels first, Undo/Redo/Clear labels last
-  const labels = () => { bar.classList.remove('c1', 'compact'); if (barOver()) bar.classList.add('c1'); if (barOver()) bar.classList.add('compact'); };
+  const vt = b => b.classList.contains('vt'), over = b => vt(b) ? b.scrollHeight > b.clientHeight + 1 : b.scrollWidth > b.clientWidth + 1;
+  // a horizontal toolbar drops labels only as needed: most labels first, Undo/Redo/Clear labels last
+  const labels = () => { for (const b of bars) if (!vt(b)) { b.classList.remove('c1', 'compact'); if (over(b)) b.classList.add('c1'); if (over(b)) b.classList.add('compact'); } };
   set();
-  if (!fixed) while (k > 0.6 && toolsOver()) step();
+  if (!fixed) while (k > 0.6 && bars.some(b => vt(b) && over(b))) step();
   labels();
-  if (!fixed) while (k > 0.6 && barOver()) { step(); labels(); }
+  if (!fixed) while (k > 0.6 && bars.some(over)) { step(); labels(); }
 }
 let fitT = 0, uiReady = false;
 addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitUI, 150); });
@@ -2516,8 +2970,9 @@ async function importPdf(file) {
   }
   busyOff();
   let mode = 'new';
-  if (!isEmptyDoc()) mode = await ask('Import PDF', `"${title}" has ${pages.length} page${pages.length > 1 ? 's' : ''}. Add them to this lesson, or start a new lesson?`,
-    [{l:'Cancel'}, {l:'Add after this slide', v:'add'}, {l:'Start new lesson', v:'new'}]);
+  const toTab = pdfNewTab; pdfNewTab = false;
+  if (!toTab && !isEmptyDoc()) mode = await ask('Import PDF', `"${title}" has ${pages.length} page${pages.length > 1 ? 's' : ''}. Add them to this lesson, or open them in a new tab?`,
+    [{l:'Cancel'}, {l:'Add after this slide', v:'add'}, {l:'Open in a new tab', v:'new'}]);
   if (!mode) return;
   if (mode === 'add') { editPages(() => { doc.pages.splice(doc.cur + 1, 0, ...pages); doc.cur++; }); toast(`Added ${pages.length} page${pages.length > 1 ? 's' : ''}`); }
   else replaceDoc({title, pages, cur:0});
@@ -2543,9 +2998,8 @@ async function openLesson(file) {
       try { await idbSet('pdf:' + id, u); } catch {}
     }
     busyOff();
-    if (!isEmptyDoc() && !await ask('Open lesson?', 'The current slides will be closed. Save a lesson file first if you want to keep them.', [{l:'Cancel'}, {l:'Open', v:1}])) return;
     replaceDoc({title:String(d.title || file.name.replace(/(\s*-\s*lesson)?\.json$/i, '')), pages:d.pages, cur:clamp(d.cur | 0, 0, d.pages.length - 1)});
-    toast('Lesson opened');
+    toast('Lesson opened in a new tab');
   } catch (e) { busyOff(); console.error(e); toast(e.message && e.message.startsWith('This is not') ? e.message : 'This file could not be opened.'); }
 }
 
@@ -2594,21 +3048,21 @@ async function exportPdf() {
   } catch (e) { busyOff(); console.error(e); toast('Export failed: ' + (e.message || e)); }
 }
 
-/* ---------- customizable toolbars: every button can go on the side toolbar, the top/bottom bar,
+/* ---------- customizable toolbars: every button can go on toolbar A, toolbar B,
    the Extras menu, or several of these at once; layouts are saved on this device ---------- */
 const ITEMS = {
   file:{l:'File', ic:'file', t:'File: import, save, export, customize toolbars', pop:1, tb:1, req:1},
   select:{l:'Select', ic:'select', tool:'select', t:'Select, move and resize'},
   pens:{l:'Pens', ic:'pen', grp:1, tb:1, req:1, t:'Your pens: tap to use, tap again or hold to edit'},
   line:{l:'Line', ic:'line', tool:'line', opt:1, pop:1, t:'Straight line (tap again for options)'},
-  shape:{l:'Shape', ic:'shape', tool:'shape', t:'Shape: draw roughly and it becomes a clean shape'},
+  shape:{l:'Shape', ic:'shape', tool:'shape', opt:1, pop:1, t:'Shape: draw roughly and it becomes a clean shape, or insert a regular polygon (tap again for options)'},
   eraser:{l:'Eraser', ic:'eraser', tool:'eraser', opt:1, pop:1, t:'Eraser (tap again for size)'},
   text:{l:'Text', ic:'text', tool:'text', opt:1, pop:1, t:'Typed text (tap again for size)'},
   snip:{l:'Snip', ic:'snip', tool:'snip', t:'Snip part of this page onto a new slide'},
   magic:{l:'Magic', ic:'magic', tool:'magic', opt:1, pop:1, t:'Disappearing ink or laser pointer (tap again to switch)'},
   extras:{l:'Extras', ic:'extras', pop:1, tb:1, t:'Opens the Extras menu'},
   cam:{l:'Doc cam', ic:'camera', t:'Document camera: live view and capture to a new slide'},
-  side:{l:'Switch side', ic:'swap', t:'Move the side toolbar to the other side'},
+  side:{l:'Switch side', ic:'swap', t:'Move this toolbar to the opposite edge of the screen'},
   undo:{l:'Undo', ic:'undo', t:'Undo (Ctrl+Z)', keep:1},
   redo:{l:'Redo', ic:'redo', t:'Redo (Ctrl+Y)', keep:1},
   clear:{l:'Clear', ic:'clear', t:'Clear all writing on this slide (pictures stay)', keep:1},
@@ -2637,7 +3091,7 @@ const ITEMS = {
 };
 const PALETTE = Object.keys(ITEMS);
 const DEF_LAYOUT = () => ({
-  n:'My layout', pos:'left', barTop:false,
+  n:'My layout', posA:'left', posB:'bottom',
   side:['file', 'sep', 'select', 'pens', 'line', 'shape', 'eraser', 'text', 'snip', 'magic', 'extras', 'cam', 'sep', 'side'],
   bar:['nav', 'sep', 'undo', 'redo', 'clear', 'sep', 'add', 'dup', 'del', 'sort', 'thumbs', 'sep', 'zoom', 'fitw', 'fitp', 'dual', 'pin', 'sep', 'nav2'],
   extras:['shade', 'spot', 'timer', 'picker', 'sep', 'image', 'blank']
@@ -2646,7 +3100,7 @@ const C = k => $$(`[data-cmd="${k}"]`);
 const itemName = id => ITEMS[id].ml || ITEMS[id].l;
 const canGo = (id, k) => !(k === 'extras' && ITEMS[id].tb);
 let layouts = LS.get('layouts', null);
-if (!layouts || !Array.isArray(layouts.all) || !layouts.all.length) layouts = {cur:0, all:[{...DEF_LAYOUT(), pos:prefs.side || 'left', barTop:!!prefs.barTop}]};
+if (!layouts || !Array.isArray(layouts.all) || !layouts.all.length) layouts = {cur:0, all:[{...DEF_LAYOUT(), posA:prefs.posA, posB:prefs.posB}]};
 const curLayout = () => layouts.all[layouts.cur];
 const saveLayouts = () => LS.set('layouts', layouts);
 /* repair a layout: known buttons only, no repeats within one place, and File, Pens and Extras always reachable */
@@ -2664,16 +3118,17 @@ function cleanLayout(L) {
   if (!onTb('pens')) L.side.splice(L.side.indexOf('file') + 1, 0, 'pens');
   let added = false;
   if (L.extras.some(id => id !== 'sep') && !onTb('extras')) { L.side.push('extras'); added = true; }
-  if (!['left', 'right', 'bottom'].includes(L.pos)) L.pos = 'left';
-  L.barTop = !!L.barTop; L.n = String(L.n || 'Layout').slice(0, 30);
+  if (!EDGES.includes(L.posA)) L.posA = ['left', 'right', 'bottom'].includes(L.pos) ? L.pos : 'left';
+  if (!EDGES.includes(L.posB)) L.posB = L.barTop ? 'top' : 'bottom';
+  delete L.pos; delete L.barTop; L.n = String(L.n || 'Layout').slice(0, 30);
   return added;
 }
 layouts.all.forEach(cleanLayout);
 layouts.cur = clamp(layouts.cur | 0, 0, layouts.all.length - 1);
-function syncLayoutPrefs() { curLayout().pos = prefs.side; curLayout().barTop = !!prefs.barTop; saveLayouts(); }
+function syncLayoutPrefs() { curLayout().posA = prefs.posA; curLayout().posB = prefs.posB; saveLayouts(); }
 function applyLayout() {
-  prefs.side = curLayout().pos; prefs.barTop = curLayout().barTop; savePrefs();
-  renderBars(); applySide(); refreshSegs();
+  prefs.posA = curLayout().posA; prefs.posB = curLayout().posB; savePrefs();
+  renderBars(); refreshSegs();
 }
 
 /* one button, drawn to suit where it sits */
@@ -2693,8 +3148,10 @@ function itemHTML(id, where) {
 }
 function renderBars() {
   const L = curLayout(), app = $('#app');
-  $('#tools').innerHTML = L.side.map(id => itemHTML(id, 'side')).join('');
-  $('#bar').innerHTML = L.bar.map(id => itemHTML(id, 'bar')).join('');
+  placeBars();
+  // buttons are drawn to suit the toolbar: tall in a vertical one, wide in a horizontal one
+  $('#tools').innerHTML = L.side.map(id => itemHTML(id, isVert(prefs.posA) ? 'side' : 'bar')).join('');
+  $('#bar').innerHTML = L.bar.map(id => itemHTML(id, isVert(prefs.posB) ? 'side' : 'bar')).join('');
   $('#popExtras').innerHTML = L.extras.map(id => itemHTML(id, 'menu')).join('') || '<div class="lbl">The Extras menu is empty. Add buttons to it with File → Customize toolbars.</div>';
   app.classList.toggle('notools', !L.side.length); app.classList.toggle('nobar', !L.bar.length);
   // the first copy of each button keeps a fixed id
@@ -2711,12 +3168,12 @@ function refreshToggles() {
   const on = {dual:dual.on, pin:dual.pin, thumbs:prefs.thumbs !== false, shade:extrasOn.shade, spot:extrasOn.spot, timer:extrasOn.timer, picker:extrasOn.picker};
   for (const [k, v] of Object.entries(on)) for (const b of C(k)) b.classList.toggle('on', !!v);
 }
-function refreshAll() { updUndo(); updNav(); updZoom(); markTools(); refreshToggles(); }
+function refreshAll() { updUndo(); updNav(); updZoom(); markTools(); refreshToggles(); updShapePop(); }
 
 /* what each button does */
 let lastMenuBtn = null;
 function togglePop(sel, a) { const el = $(sel); if (openPopEl === el) closePops(); else openPop(el, a); }
-const TOOL_POP = {line:'#popLine', eraser:'#popEraser', text:'#popText', magic:'#popMagic'};
+const TOOL_POP = {shape:'#popShape', line:'#popLine', eraser:'#popEraser', text:'#popText', magic:'#popMagic'};
 const RUN = {
   file:a => { renderLaySeg(); togglePop('#popFile', a); },
   extras:a => { lastMenuBtn = a; togglePop('#popExtras', a); },
@@ -2725,7 +3182,7 @@ const RUN = {
     if (tool === t && pop) { if (openPopEl === $(pop)) closePops(); else openPop($(pop), a); return; }
     closePops(); setTool(t);
   },
-  cam:() => openCam(), side:() => switchSide(),
+  cam:() => openCam(), side:(a, el) => switchSide(el),
   undo:() => undo(), redo:() => redo(), clear:() => clearSlide(),
   prev:() => go(-1), next:() => go(1),
   add:a => { prepAdd(); togglePop('#popAdd', a); }, dup:() => dupSlide(), del:() => delSlide(),
@@ -2745,7 +3202,7 @@ document.addEventListener('click', e => {
   if (el.closest('#popExtras')) {
     // a menu row: close the menu; anything that opens a popover opens it from the Extras button
     closePops(); if (c !== 'tool') commitText();
-    a = lastMenuBtn && lastMenuBtn.isConnected ? lastMenuBtn : $('#tools');
+    a = lastMenuBtn && lastMenuBtn.isConnected ? lastMenuBtn : firstBar();
   }
   if (RUN[c]) RUN[c](a, el);
 });
@@ -2764,8 +3221,8 @@ $('#laySeg').addEventListener('click', e => {
 /* ---------- the Customize toolbars screen ---------- */
 const cuEl = $('#custom');
 let cuSel = null, cuDrag = null;
-const barName = () => prefs.barTop ? 'Top bar' : 'Bottom bar';
-const listName = k => k === 'side' ? 'Side toolbar' : k === 'bar' ? barName() : k === 'extras' ? 'Extras menu' : 'All buttons';
+const EDGE_SUB = {left:'On the left, top to bottom', right:'On the right, top to bottom', top:'At the top, left to right', bottom:'At the bottom, left to right'};
+const listName = k => k === 'side' ? 'Toolbar A' : k === 'bar' ? 'Toolbar B' : k === 'extras' ? 'Extras menu' : 'All buttons';
 function openCustom() { closePops(); commitText(); cuSel = null; cuEl.hidden = false; renderCustom(); }
 function closeCustom() { endCuDrag(true); cuEl.hidden = true; fitUI(); show(); }
 function chipHTML(id, list, i) {
@@ -2773,7 +3230,7 @@ function chipHTML(id, list, i) {
   const grip = `<b class="cg" aria-hidden="true">${svg('grip')}</b>`;
   if (id === 'sep') return `<div class="chip div" data-list="${list}" data-i="${i}"><span>${list === 'all' ? 'Divider (add as many as you like)' : 'Divider'}</span>${grip}</div>`;
   let used = '';
-  if (list === 'all') used = ['side', 'bar', 'extras'].filter(k => L[k].includes(id)).map(k => k === 'side' ? 'Side' : k === 'bar' ? (prefs.barTop ? 'Top' : 'Bottom') : 'Extras').join(' · ');
+  if (list === 'all') used = ['side', 'bar', 'extras'].filter(k => L[k].includes(id)).map(k => k === 'side' ? 'A' : k === 'bar' ? 'B' : 'Extras').join(' · ');
   return `<div class="chip" data-list="${list}" data-i="${i}">${svg(ITEMS[id].ic)}<span>${esc(itemName(id))}</span>${used ? `<small>${used}</small>` : ''}${grip}</div>`;
 }
 const cuId = sel => sel.list === 'all' ? PALETTE[sel.i] : curLayout()[sel.list][sel.i];
@@ -2782,7 +3239,7 @@ function renderCustom() {
   $('#cuLay').innerHTML = layouts.all.map((l, i) => `<option value="${i}"${i === layouts.cur ? ' selected' : ''}>${esc(l.n)}</option>`).join('');
   if (document.activeElement !== $('#cuName')) $('#cuName').value = L.n;
   $('#cuDelL').disabled = layouts.all.length < 2;
-  $('#cuBarH').textContent = barName();
+  $('#cuASub').textContent = EDGE_SUB[prefs.posA]; $('#cuBSub').textContent = EDGE_SUB[prefs.posB];
   for (const col of $$('.cuCol')) {
     const k = col.dataset.list, ids = k === 'all' ? PALETTE : L[k];
     col.querySelector('.cuList').innerHTML = ids.map((id, i) => chipHTML(id, k, i)).join('') + (ids.length ? '' : '<div class="cuEmpty">Empty. Drag buttons here.</div>') + '<div class="cuIns" hidden></div>';
@@ -2842,19 +3299,19 @@ addEventListener('resize', () => requestAnimationFrame(cuBars));
 function cuApply(fn) {
   const L = curLayout(), ok = fn(L);
   if (ok === false) return;
-  if (cleanLayout(L)) toast('The Extras button was added to the side toolbar so the Extras menu stays reachable.');
-  saveLayouts(); renderBars(); applySide(); renderCustom();
+  if (cleanLayout(L)) toast('The Extras button was added to Toolbar A so the Extras menu stays reachable.');
+  saveLayouts(); renderBars(); renderCustom();
 }
 function cuRefuse(id, k) {
   const L = curLayout();
-  if (!canGo(id, k)) { toast(`${itemName(id)} can only go on the side toolbar or the bar.`); return true; }
+  if (!canGo(id, k)) { toast(`${itemName(id)} can only go on Toolbar A or Toolbar B.`); return true; }
   if (id !== 'sep' && L[k].includes(id)) { toast(`${itemName(id)} is already in the ${listName(k)}.`); return true; }
   return false;
 }
 function cuRemovable(list, i) {
   const L = curLayout(), id = L[list][i];
   if (ITEMS[id].req && ['side', 'bar'].filter(k => L[k].includes(id)).length < 2 && list !== 'extras') {
-    toast(`${itemName(id)} must stay on the side toolbar or the bar.`); return false;
+    toast(`${itemName(id)} must stay on Toolbar A or Toolbar B.`); return false;
   }
   return true;
 }
@@ -2983,16 +3440,26 @@ $('#cuCols').addEventListener('pointerup', e => { if (cuDrag && e.pointerId === 
 $('#cuCols').addEventListener('pointercancel', e => { if (cuDrag && e.pointerId === cuDrag.pid) endCuDrag(true); });
 
 /* ---------- start ---------- */
-window.__lb = {kinds:() => curPage().objs.map(o => o.t + (o.p ? o.p.length / 2 : '')), sel:() => sel.length, page:() => { const r = stage.getBoundingClientRect(), p = curPage(); return {x:r.left + view.ox, y:r.top + view.oy, width:p.w * view.s, height:p.h * view.s, mode:view.mode, vs:view.vs, hs:view.hs, objs:p.objs.length, cur:doc.cur, ids:doc.pages.map(q => q.id)}; }, dual:() => ({...dual, ia:pidx(dual.a), ib:pidx(dual.b)})};
+window.__lb = {objs:() => curPage().objs.at(-1) || null, recognize:p => { const r = recognize({p, c:'#000', a:1, w:3, id:'t'}); return r ? r.t + (r.p ? r.p.length / 2 : '') : 'none'; }, kinds:() => curPage().objs.map(o => o.t + (o.p ? o.p.length / 2 : '')), sel:() => sel.length, page:() => { const r = stage.getBoundingClientRect(), p = curPage(); return {x:r.left + view.ox, y:r.top + view.oy, width:p.w * view.s, height:p.h * view.s, mode:view.mode, vs:view.vs, hs:view.hs, objs:p.objs.length, cur:doc.cur, ids:doc.pages.map(q => q.id)}; }, dual:() => ({...dual, ia:pidx(dual.a), ib:pidx(dual.b)}), tabs:() => ({ti, titles:tabs.map((t, i) => (i === ti ? doc : t.doc).title), closed:closedTabs.map(c => c.title)})};
 (async () => {
   applyLayout(); setThumbs(prefs.thumbs !== false); setTool('pen'); refreshSegs(); updUndo();
-  let restored = false;
+  let migrated = false;
   try {
-    const d = await idbGet('doc');
-    if (d && Array.isArray(d.pages) && d.pages.length) { doc = {title:d.title || 'Untitled lesson', pages:d.pages, cur:clamp(d.cur | 0, 0, d.pages.length - 1)}; restored = true; }
+    const idx = await idbGet('tabs');
+    if (idx && Array.isArray(idx.ids) && idx.ids.length) {
+      for (const id of idx.ids) { const r = await idbGet('doc:' + id); if (r && Array.isArray(r.pages) && r.pages.length) tabs.push(tabFromRecord(id, r)); }
+      closedTabs = Array.isArray(idx.closed) ? idx.closed : [];
+      ti = clamp(idx.cur | 0, 0, Math.max(0, tabs.length - 1));
+    } else {
+      const d = await idbGet('doc');
+      if (d && Array.isArray(d.pages) && d.pages.length) { const t = tabFromRecord(uid(), d); t.dual.on = !!prefs.dual; tabs.push(t); migrated = true; }
+    }
   } catch {}
-  renderThumbList(); uiReady = true; if (prefs.dual) setDual(true); else { fitUI(); show(); }
-  if (restored && !isEmptyDoc()) toast('Picked up where you left off');
+  if (!tabs.length) { tabs.push(newTabObj(newDoc())); ti = 0; }
+  uiReady = true; fitUI(); unstash(tabs[ti]);
+  if (migrated) { await persist(); await saveIdx(); idbDel('doc').catch(() => {}); }
+  else saveIdx();
+  if (tabs.some(t => !docEmpty(t.doc))) toast(tabs.length > 1 ? `Picked up where you left off: ${tabs.length} lessons open` : 'Picked up where you left off');
 })();
 }
 </script>
