@@ -1,6 +1,6 @@
 // Clever Board offline support: keep the app's files on the device so it opens without internet.
 // Bump VERSION whenever the app is updated so boards pick up the new files.
-const VERSION = 'clever-board-20261218-134537';
+const VERSION = 'clever-board-20261218-152916';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

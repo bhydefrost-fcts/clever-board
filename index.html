@@ -51,6 +51,27 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 #closedList small{color:var(--mut);font-size:13px;font-weight:400}
 #popTabs{width:340px}
 #popCopy{z-index:27;width:340px}
+#help{position:fixed;inset:0;z-index:32;background:rgba(20,21,23,.6);display:grid;place-items:center;padding:2vh 2vw}
+.hpBox{background:#fff;border-radius:18px;width:min(1100px,100%);height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.hpBox header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 14px 26px;border-bottom:1px solid var(--al2)}
+.hpBox h2{margin:0;font-size:24px}
+.hpBox header .btn{min-height:54px;padding:0 28px;font-size:18px}
+.hpBody{flex:1;min-height:0;display:flex}
+#helpNav{flex:none;width:250px;padding:12px;border-right:1px solid var(--al2);overflow-y:auto;display:flex;flex-direction:column;gap:4px;background:#f6f6f7}
+#helpNav button{text-align:left;min-height:52px;padding:0 14px;border-radius:10px;font-size:17px}
+#helpNav button.on{background:var(--ink);color:#fff}
+#helpMain{flex:1;overflow-y:auto;padding:8px 32px 45vh;font-size:18px;line-height:1.5;-webkit-user-select:text;user-select:text;scrollbar-width:auto}
+#helpMain section{padding-top:14px;margin-bottom:10px;border-bottom:1px solid var(--al2);padding-bottom:16px}
+#helpMain h3{font-size:22px;margin:6px 0 10px}
+#helpMain li{margin:0 0 8px}
+#helpMain dl{margin:0;display:grid;grid-template-columns:minmax(160px,auto) 1fr;gap:10px 20px}
+#helpMain dt{font-weight:700;display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap}
+#helpMain dd{margin:0}
+#helpMain svg{width:22px;height:22px;vertical-align:-4px}
+#helpMain i[data-ic]{display:inline-block;font-style:normal}
+.hpNote{background:#fff4ec;border-radius:10px;padding:10px 14px}
+.hpCredit{color:var(--mut);font-size:15px;margin-top:20px}
+@media (max-width:800px){#helpNav{display:none}#helpMain dl{grid-template-columns:1fr}}
 #cropper{position:fixed;inset:0;z-index:30;background:#16171a;display:flex;flex-direction:column;touch-action:none}
 #cropper header{display:flex;align-items:center;gap:10px;padding:12px 16px;color:#fff;font-size:20px;font-weight:600}
 #cropper header .sp{flex:1}
@@ -140,8 +161,10 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .vt .cnt{font-size:calc(15px*var(--k));min-width:0;max-width:calc(80px*var(--k));line-height:1.2}
 #app.dual [data-item=zoom],#app.dual [data-item=fitw],#app.dual [data-item=fitp],#app:not(.dual) [data-item=pin]{display:none!important}
 
-#thumbs header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 8px;font-weight:600}
-#thumbs header button{font-size:14px;color:var(--mut);padding:8px}
+#thumbs header{display:flex;flex-wrap:wrap;align-items:center;padding:10px 8px 6px 12px;font-weight:600}
+#thumbs header #tcount{width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#thumbs header>span:last-child{display:flex;width:100%;justify-content:space-between;margin:2px 0 0 -5px}
+#thumbs header button{font-size:14px;color:var(--mut);padding:8px 5px;white-space:nowrap}
 #tlist{flex:1;overflow-y:auto;padding:4px 12px 20px;position:relative;scrollbar-width:thin}
 .th{position:relative;margin:0 0 14px;padding:0 0 0 26px;cursor:pointer}
 .th canvas{display:block;width:100%;background:#fff;border-radius:3px;box-shadow:0 0 0 1px var(--ln)}
@@ -351,7 +374,7 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
   </div>
 
   <aside id="thumbs" aria-label="Slides">
-    <header><span id="tcount">Slides</span><span><button id="bSortList">Sort</button><button id="bHideThumbs">Hide</button></span></header>
+    <header><span id="tcount">Slides</span><span><button id="bSortList">Sort</button><button id="bHideThumbs">Hide</button><button id="bThumbSide" title="Move the slide list to the other side of the screen">Switch side</button></span></header>
     <div id="tlist"></div>
   </aside>
 
@@ -369,6 +392,7 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
   <button data-act="full" data-ic="full">Full screen</button>
   <button data-act="install" data-ic="install" id="bInstall" hidden>Install as an app</button>
   <hr>
+  <button data-act="help" data-ic="help">Help &amp; getting started</button>
   <button data-act="custom" data-ic="tune">Customize toolbars…</button>
   <div id="layWrap" hidden><div class="lbl">Toolbar layout</div><div class="seg" id="laySeg"></div></div>
   <div class="lbl">Button size</div>
@@ -381,6 +405,113 @@ svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
   <button data-act="touchtest" data-ic="hand">Touch test…</button>
   <div class="lbl">Palm or fist erases</div>
   <div class="seg" data-pref="palm"><button data-v="true">On</button><button data-v="false">Off</button></div>
+</div>
+
+<div id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helpT">
+  <div class="hpBox">
+    <header><h2 id="helpT">Help &amp; getting started</h2><button class="btn pri" id="helpX">Close</button></header>
+    <div class="hpBody">
+      <nav id="helpNav" aria-label="Help topics">
+        <button data-go="hStart">Getting started</button>
+        <button data-go="hTools">Writing tools</button>
+        <button data-go="hSel">Moving and changing things</button>
+        <button data-go="hSlides">Slides</button>
+        <button data-go="hTabs">Lessons and tabs</button>
+        <button data-go="hExtras">Classroom extras</button>
+        <button data-go="hMine">Make it yours</button>
+        <button data-go="hInstall">Install and browsers</button>
+        <button data-go="hData">Where your work is kept</button>
+      </nav>
+      <div id="helpMain">
+        <section id="hStart"><h3>Getting started</h3>
+          <ol>
+            <li><b>Bring in your lesson.</b> Tap <i data-ic="file"></i> <b>File → Import PDF…</b> to open a PDF, or just start writing on the blank slide.</li>
+            <li><b>Pick a pen</b> from the colored dots and write with your finger. Tap a dot again (or hold it) to change its color, thickness and type. <b>+</b> adds a new pen.</li>
+            <li><b>Move between slides</b> with the <i data-ic="prev"></i> <i data-ic="next"></i> arrows, or swipe sideways with two fingers.</li>
+            <li><b>Mistake?</b> <i data-ic="undo"></i> <b>Undo</b> and <i data-ic="redo"></i> <b>Redo</b> step back and forward. <i data-ic="clear"></i> <b>Clear</b> wipes the writing on this slide but keeps the PDF and pictures.</li>
+            <li><b>Share your notes</b> with <b>File → Export to PDF</b>.</li>
+          </ol>
+          <p class="hpNote">Everything saves by itself as you go. Close the app and it opens right where you left off.</p>
+        </section>
+        <section id="hTools"><h3>Writing tools</h3>
+          <p>Tools marked with a small triangle have options: tap the tool once to use it, then tap it again to see its options.</p>
+          <dl>
+            <dt><i data-ic="pen"></i> Pens</dt><dd>Pen, marker or highlighter in any color. Hold a pen to edit or delete it.</dd>
+            <dt><i data-ic="line"></i> Line</dt><dd>Straight lines. Options: solid, dashed or dotted; arrows on one or both ends; snapping to straight across, up and down, and 45°.</dd>
+            <dt><i data-ic="shape"></i> Shape</dt><dd><b>Draw a shape:</b> draw roughly and it becomes clean: a straight line, circle, oval, or a shape with 3 to 8 sides. <b>Regular polygon:</b> choose 3 to 12 sides, border color and thickness, and a fill, then drag on the slide (or tap to drop one).</dd>
+            <dt><i data-ic="eraser"></i> Eraser</dt><dd>Rubs out pen marks, lines and shapes. Three sizes. You can also erase with your palm or fist (turn this off in the File menu).</dd>
+            <dt><i data-ic="text"></i> Text</dt><dd>Tap where the text should go and type. Options: size and bold.</dd>
+            <dt><i data-ic="snip"></i> Snip</dt><dd>Drag a box around part of the slide; it is copied onto a new slide, ready to work on bigger.</dd>
+            <dt><i data-ic="magic"></i> Magic</dt><dd><b>Disappearing ink</b> fades a few seconds after you lift your finger; the <b>laser pointer</b> leaves a short glowing trail. Neither is saved.</dd>
+          </dl>
+        </section>
+        <section id="hSel"><h3>Moving and changing things</h3>
+          <p>Tap <i data-ic="select"></i> <b>Select</b>, then tap something, or draw a loop around several things. Drag to move them; drag the orange dot to resize. Buttons appear above what you picked:</p>
+          <dl>
+            <dt>Delete, Duplicate</dt><dd>Remove it, or make a copy.</dd>
+            <dt>Crop</dt><dd>For pictures, including document camera shots. Drag the edges and corners; the hidden parts are kept, so you can crop again later and tap <b>Show all</b>.</dd>
+            <dt>Edit text</dt><dd>Change typed text.</dd>
+            <dt>Infinite cloner</dt><dd>Every drag pulls off a fresh copy and the original stays put. Great for counters, tiles and sorting activities.</dd>
+          </dl>
+        </section>
+        <section id="hSlides"><h3>Slides</h3>
+          <dl>
+            <dt><i data-ic="add"></i> New slide</dt><dd>Adds a slide after this one: blank, grid, lined, dots, graph paper, handwriting lines or music staff. The same menu can change the current slide's background.</dd>
+            <dt><i data-ic="dup"></i> <i data-ic="del"></i> Duplicate, Delete</dt><dd>Copy or remove this slide. Undo brings a deleted slide back.</dd>
+            <dt><i data-ic="sort"></i> Sort</dt><dd>See every slide at once. Drag to reorder, or select some and use Move, Delete, or <b>Copy to…</b> another lesson tab.</dd>
+            <dt><i data-ic="slides"></i> Slides</dt><dd>Shows or hides the slide list. Tap a slide to go to it; drag the dots beside it to move it. <b>Switch side</b> at the top of the list moves it to the other side of the screen.</dd>
+            <dt><i data-ic="zin"></i> Zoom</dt><dd>Zoom in and out, or pinch with two fingers. <i data-ic="fitw"></i> <b>Fit width</b> fills the screen side to side and scrolls up and down; <i data-ic="fitp"></i> <b>Whole page</b> shows all of it.</dd>
+            <dt><i data-ic="dual"></i> 2 slides</dt><dd>Two slides side by side; write on either. <i data-ic="pin"></i> <b>Pin left</b> keeps the left one in place while Next and Back change the right one.</dd>
+          </dl>
+        </section>
+        <section id="hTabs"><h3>Lessons and tabs</h3>
+          <ul>
+            <li>Each lesson opens in its own <b>tab</b> along the top of the slide. Tap a tab to switch; each keeps its own slides and Undo.</li>
+            <li>Tap <b>+</b> for a new blank lesson, to import a PDF, or to open a lesson file. It also lists <b>recently closed</b> lessons, so a tab closed by mistake can come back.</li>
+            <li>Tap the name of the tab you are on to rename it. Tap <b>×</b> to close it.</li>
+            <li><b>Save lesson file</b> keeps a lesson with everything still editable, to open later or on another device. <b>Export to PDF</b> makes a normal PDF to print or share.</li>
+          </ul>
+        </section>
+        <section id="hExtras"><h3>Classroom extras</h3>
+          <p>In the <i data-ic="extras"></i> <b>Extras</b> menu:</p>
+          <dl>
+            <dt><i data-ic="shade"></i> Screen shade</dt><dd>Covers the slide; drag its edges to reveal a bit at a time.</dd>
+            <dt><i data-ic="spot"></i> Spotlight</dt><dd>Darkens everything except a circle you can move and resize.</dd>
+            <dt><i data-ic="timer"></i> Timer</dt><dd>Counts down (or up from zero).</dd>
+            <dt><i data-ic="picker"></i> Name picker</dt><dd>Picks a student at random from a class list you type in, with the option of no repeats.</dd>
+            <dt><i data-ic="image"></i> Picture, <i data-ic="blank"></i> Blank</dt><dd>Insert a picture from a file, or blank the screen until you tap it.</dd>
+          </dl>
+          <p><i data-ic="camera"></i> <b>Doc cam</b> shows a USB document camera live and captures a shot onto a new slide or this one. It works in the installed app.</p>
+        </section>
+        <section id="hMine"><h3>Make it yours</h3>
+          <ul>
+            <li><b>File → Customize toolbars…</b> chooses which buttons go on <b>Toolbar A</b>, <b>Toolbar B</b> and the <b>Extras</b> menu. A button can be in more than one place. Save several layouts and switch between them.</li>
+            <li>In the File menu, put each toolbar on the left, right, top or bottom. <i data-ic="swap"></i> <b>Switch side</b> moves the toolbar it is on to the opposite edge.</li>
+            <li><b>Button size</b>: Auto-fit shrinks buttons just enough that nothing needs scrolling, or pick Small, Medium or Large.</li>
+            <li><b>Full screen</b> hides the browser's bars and the lesson tabs.</li>
+            <li><b>Touch test…</b> shows what the screen feels, which helps if palm erasing is too eager or not eager enough.</li>
+          </ul>
+        </section>
+        <section id="hInstall"><h3>Install and browsers</h3>
+          <p>Clever Board runs in a web browser. Installing it gives it its own icon, a full window, and lets it open without internet.</p>
+          <dl>
+            <dt>Chrome or Edge</dt><dd>On Android boards and tablets, Windows, Mac, Chromebooks and Linux: open the Clever Board address, then the browser menu (⋮ or ⋯) → <b>Install app</b> (on Android it may say <b>Add to Home screen → Install</b>). Works best here.</dd>
+            <dt>iPad and iPhone</dt><dd>In Safari: the Share button → <b>Add to Home Screen</b>. Most things work; saving files and the document camera may behave a little differently.</dd>
+            <dt>Firefox</dt><dd>Works in a browser tab, but can't be installed as an app.</dd>
+          </dl>
+          <p class="hpNote">The installed app updates itself when it is opened with internet.</p>
+        </section>
+        <section id="hData"><h3>Where your work is kept</h3>
+          <ul>
+            <li>Your lessons, pens, layouts and class lists are kept <b>only on this device</b>, in this browser. There is no account, and nothing is uploaded anywhere.</li>
+            <li>Clearing the browser's data, or uninstalling the app, deletes them. Use <b>File → Save lesson file</b> for anything you want to keep or move to another device.</li>
+            <li>The installed app and the same page in a browser tab keep separate copies.</li>
+          </ul>
+        </section>
+        <p class="hpCredit">Clever Board was built with help from Claude (Anthropic).</p>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div id="cropper" hidden>
@@ -653,6 +784,7 @@ const IC = {
   dual:'<rect x="2" y="5" width="9" height="14" rx="1"/><rect x="13" y="5" width="9" height="14" rx="1"/>',
   pin:'<path d="M9 3h6l-1 7 3.5 3.5h-11L10 10z"/><path d="M12 13.5V21"/>',
   pen:'<path d="M4 20l4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11z"/><path d="M14.5 6.5l3 3"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.3"/>',
   tune:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
   sort:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M13.5 17.5h7M17.5 14.5l3 3-3 3"/>'
 };
@@ -678,6 +810,8 @@ const EDGES = ['left', 'right', 'top', 'bottom'];
 if (!EDGES.includes(prefs.posA)) prefs.posA = ['left', 'right', 'bottom'].includes(prefs.side) ? prefs.side : 'left';
 if (!EDGES.includes(prefs.posB)) prefs.posB = prefs.barTop ? 'top' : 'bottom';
 delete prefs.side; delete prefs.barTop;
+// the slide list sits on the left or right (first time: where earlier versions put it)
+if (!['left', 'right'].includes(prefs.thumbSide)) prefs.thumbSide = [prefs.posA, prefs.posB].includes('right') && ![prefs.posA, prefs.posB].includes('left') ? 'left' : 'right';
 const isVert = p => p === 'left' || p === 'right';
 const savePrefs = () => LS.set('prefs', prefs), savePresets = () => LS.set('presets', presets);
 let pi = clamp(prefs.pi | 0, 0, presets.length - 1);
@@ -2894,6 +3028,7 @@ $('#popFile').addEventListener('click', async e => {
   else if (act === 'save') saveLesson();
   else if (act === 'touchtest') showPanel('ttest', true);
   else if (act === 'custom') openCustom();
+  else if (act === 'help') openHelp();
   else if (act === 'install' && installEvt) { installEvt.prompt(); installEvt = null; $('#bInstall').hidden = true; }
   else if (act === 'export') exportPdf();
   else if (act === 'new') {
@@ -2902,6 +3037,24 @@ $('#popFile').addEventListener('click', async e => {
 });
 // in full screen the lesson tabs are hidden to give the slide more room
 document.addEventListener('fullscreenchange', () => { $('#app').classList.toggle('fs', !!document.fullscreenElement); closePops(); });
+/* ---------- Help & getting started ---------- */
+const helpEl = $('#help');
+for (const i of $$('#helpMain i[data-ic]')) i.innerHTML = svg(i.dataset.ic);
+function openHelp(at) {
+  closePops(); commitText(); helpEl.hidden = false;
+  const m = $('#helpMain'); m.scrollTop = at ? $('#' + at).offsetTop - 8 : 0; markHelpNav();
+}
+function markHelpNav() {
+  const m = $('#helpMain'), y = m.scrollTop + 40, secs = [...m.querySelectorAll('section')];
+  let cur = secs[0]; for (const s of secs) if (s.offsetTop <= y) cur = s;
+  for (const b of $$('#helpNav button')) b.classList.toggle('on', b.dataset.go === cur.id);
+}
+$('#helpMain').addEventListener('scroll', markHelpNav);
+$('#helpNav').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { $('#helpMain').scrollTop = $('#' + b.dataset.go).offsetTop - 8; markHelpNav(); } });
+$('#bThumbSide').addEventListener('click', () => { prefs.thumbSide = prefs.thumbSide === 'left' ? 'right' : 'left'; savePrefs(); placeBars(); fitUI(); });
+$('#helpX').addEventListener('click', () => { helpEl.hidden = true; });
+helpEl.addEventListener('click', e => { if (e.target === helpEl) helpEl.hidden = true; });
+addEventListener('keydown', e => { if (!helpEl.hidden && e.key === 'Escape') helpEl.hidden = true; });
 async function toggleFull() {
   try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
   catch { toast('Full screen is not available here.'); }
@@ -2913,7 +3066,7 @@ function placeBars() {
     el.dataset.pos = p; el.classList.toggle('vt', isVert(p)); el.classList.toggle('hz', !isVert(p)); el.classList.remove('c1', 'compact');
     if (p === 'left' || p === 'top') E[p].push(el); else E[p].unshift(el);
   }
-  const tl = E.right.length > 0 && !E.left.length;   // the slide list moves left when only the right edge has a toolbar
+  const tl = prefs.thumbSide === 'left';   // toolbars stay at the screen edge; the slide list sits just inside them
   let c = 1; const col = el => { el.style.gridColumn = String(c++); };
   E.left.forEach(col); if (tl) col(T); const mc = c; col(M); if (!tl) col(T); E.right.forEach(col);
   let r = 1; const row = el => { el.style.gridRow = String(r++); };
@@ -3463,7 +3616,8 @@ window.__lb = {objs:() => curPage().objs.at(-1) || null, recognize:p => { const 
   uiReady = true; fitUI(); unstash(tabs[ti]);
   if (migrated) { await persist(); await saveIdx(); idbDel('doc').catch(() => {}); }
   else saveIdx();
-  if (tabs.some(t => !docEmpty(t.doc))) toast(tabs.length > 1 ? `Picked up where you left off: ${tabs.length} lessons open` : 'Picked up where you left off');
+  if (!LS.get('helpSeen', false)) { LS.set('helpSeen', true); toast('New to Clever Board? See how it works.', {l:'Show me', fn:() => openHelp()}); }
+  else if (tabs.some(t => !docEmpty(t.doc))) toast(tabs.length > 1 ? `Picked up where you left off: ${tabs.length} lessons open` : 'Picked up where you left off');
 })();
 }
 </script>
